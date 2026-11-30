@@ -4,7 +4,8 @@
 *
 * Spis treści:
 *  1. Zmienne (czcionki, kolory)
-*  2. Style ogólne, przyciski, dostępność
+*  2. Style ogólne, dostępność
+* 2a. Wspólne komponenty: przyciski, etykiety, karty
 *  3. Nagłówek i nawigacja (desktop + mobile)
 *  4. Stopka
 *  5. Przycisk "do góry", animacje pojawiania się
@@ -35,9 +36,27 @@
   --nav-color: #7f7f90;
   --nav-hover-color: #ce1212;
   --nav-mobile-background-color: #ffffff;
+  --nav-overlay-color: rgba(33, 37, 41, 0.8);    /* przyciemnienie pod otwartym menu mobilnym */
 
-  --radius: 12px;
-  --shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  /* Tła i kolory pomocnicze */
+  --muted-background: #e8e8e8;                   /* szare tło: hero, nagłówek podstrony, miejsce na zdjęcie */
+  --dark-color: #1f1f24;                         /* ciemny kolor: stopka, nakładki na zdjęcia */
+  --muted-color: #6c6c78;                        /* przygaszony element, np. data minionego wydarzenia */
+  --lightbox-background: rgba(15, 15, 18, 0.94); /* tło podglądu zdjęć */
+
+  /* Zaokrąglenia */
+  --radius: 12px;                                /* karty i zdjęcia */
+  --radius-pill: 50px;                           /* przyciski i etykiety w kształcie pigułki */
+
+  /* Cienie */
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.06);   /* pytania FAQ */
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.08);      /* karty */
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);  /* karta po najechaniu */
+  --shadow-soft: 0 0 20px rgba(0, 0, 0, 0.1);    /* boksy z danymi kontaktowymi */
+  --shadow-header: 0 0 18px rgba(0, 0, 0, 0.1);  /* nagłówek po przewinięciu strony */
+  --shadow-button: 0 8px 28px rgba(0, 0, 0, 0.1); /* główny przycisk */
+  --shadow-badge: 0 4px 14px rgba(0, 0, 0, 0.2); /* plakietka z datą wydarzenia */
+
   --header-height: 92px;
 
   scroll-behavior: smooth;
@@ -49,7 +68,7 @@
 }
 
 .dark-background {
-  --background-color: #1f1f24;
+  --background-color: var(--dark-color);
   --default-color: #ffffff;
   --heading-color: #ffffff;
   --surface-color: #37373f;
@@ -113,17 +132,53 @@ img {
   color: var(--contrast-color);
 }
 
-/* Przyciski */
+/*--------------------------------------------------------------
+# 2a. Wspólne komponenty (przyciski, etykiety, karty)
+--------------------------------------------------------------*/
+/* Baza wszystkich przycisków w kształcie pigułki */
 .btn-accent,
-.btn-outline {
+.btn-outline,
+.cta-band .btn-light-pill,
+.cta-band .btn-ghost-pill {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
   font-size: 15px;
+  border-radius: var(--radius-pill);
+}
+
+/* Etykiety-przełączniki: filtry galerii i kategorie FAQ */
+.gallery-filters button,
+.faq-nav a {
+  font-size: 15px;
+  border-radius: var(--radius-pill);
+  border: 2px solid color-mix(in srgb, var(--default-color), transparent 85%);
+  color: var(--default-color);
+}
+
+.gallery-filters button:hover,
+.faq-nav a:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+/* Karty: oferta, kafelki z ikoną, kroki, wydarzenia, panele kontaktu */
+.offer-card,
+.icon-box,
+.steps li,
+.event-card,
+.contact-panel {
+  background: var(--surface-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Przyciski główne */
+.btn-accent,
+.btn-outline {
+  justify-content: center;
   letter-spacing: 0.5px;
   padding: 10px 28px 12px;
-  border-radius: 50px;
   border: 2px solid var(--accent-color);
   transition: 0.3s;
   cursor: pointer;
@@ -132,7 +187,7 @@ img {
 .btn-accent {
   color: var(--contrast-color);
   background: var(--accent-color);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-button);
 }
 
 .btn-accent:hover {
@@ -204,7 +259,7 @@ img {
 }
 
 .scrolled .header {
-  box-shadow: 0 0 18px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-header);
 }
 
 .header .logo {
@@ -234,7 +289,7 @@ img {
   font-size: 14px;
   padding: 8px 22px;
   margin: 0 0 0 20px;
-  border-radius: 50px;
+  border-radius: var(--radius-pill);
   transition: 0.3s;
   white-space: nowrap;
 }
@@ -388,7 +443,7 @@ img {
   }
 
   .mobile-nav-active .mobile-nav-toggle {
-    color: #fff;
+    color: var(--contrast-color);
     position: absolute;
     font-size: 32px;
     top: 15px;
@@ -400,7 +455,7 @@ img {
     position: fixed;
     overflow: hidden;
     inset: 0;
-    background: rgba(33, 37, 41, 0.8);
+    background: var(--nav-overlay-color);
   }
 
   .mobile-nav-active .navmenu > ul {
@@ -495,7 +550,7 @@ img {
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 50px;
+  border-radius: var(--radius-pill);
   transition: all 0.4s;
 }
 
@@ -596,7 +651,7 @@ section,
 
 /* Nagłówek podstrony z okruszkami (breadcrumbs) */
 .page-title {
-  background-color: #e8e8e8;
+  background-color: var(--muted-background);
   padding: 56px 0 48px;
   text-align: center;
 }
@@ -654,7 +709,7 @@ section,
 # 7. Strona główna
 --------------------------------------------------------------*/
 .hero {
-  background-color: #e8e8e8;
+  background-color: var(--muted-background);
   width: 100%;
   min-height: 60vh;
   position: relative;
@@ -727,16 +782,13 @@ section,
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--surface-color);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
   overflow: hidden;
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .offer-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--shadow-lg);
 }
 
 .offer-card .offer-img {
@@ -800,13 +852,8 @@ section,
 
 .cta-band .btn-light-pill,
 .cta-band .btn-ghost-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   padding: 10px 26px 12px;
-  border-radius: 50px;
   border: 2px solid var(--contrast-color);
-  font-size: 15px;
 }
 
 .cta-band .btn-light-pill {
@@ -863,9 +910,6 @@ section,
 /* Kafelki kategorii menu / rodzajów przyjęć */
 .icon-box {
   height: 100%;
-  background: var(--surface-color);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
   padding: 28px 24px;
   text-align: center;
   transition: transform 0.3s;
@@ -915,7 +959,7 @@ section,
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
-  border-radius: 50px;
+  border-radius: var(--radius-pill);
   font-size: 14px;
   background: color-mix(in srgb, var(--accent-color), transparent 92%);
   color: color-mix(in srgb, var(--default-color), transparent 10%);
@@ -941,9 +985,6 @@ section,
   position: relative;
   padding: 24px;
   padding-top: 64px;
-  background: var(--surface-color);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
 }
 
 .steps li::before {
@@ -989,20 +1030,11 @@ section,
 
 .gallery-filters button {
   font-family: var(--nav-font);
-  font-size: 15px;
   font-weight: 500;
   padding: 8px 22px;
-  border-radius: 50px;
-  border: 2px solid color-mix(in srgb, var(--default-color), transparent 85%);
   background: var(--surface-color);
-  color: var(--default-color);
   cursor: pointer;
   transition: 0.3s;
-}
-
-.gallery-filters button:hover {
-  border-color: var(--accent-color);
-  color: var(--accent-color);
 }
 
 .gallery-filters button[aria-pressed="true"] {
@@ -1047,7 +1079,7 @@ section,
   aspect-ratio: 1 / 1;
   border-radius: var(--radius);
   overflow: hidden;
-  background: #e8e8e8;
+  background: var(--muted-background);
 }
 
 .gallery-item img {
@@ -1066,8 +1098,8 @@ section,
   align-items: center;
   justify-content: center;
   font-size: 32px;
-  color: #fff;
-  background: rgba(31, 31, 36, 0.45);
+  color: var(--contrast-color);
+  background: color-mix(in srgb, var(--dark-color) 45%, transparent);
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -1088,10 +1120,10 @@ section,
   bottom: 10px;
   z-index: 1;
   padding: 2px 10px;
-  border-radius: 50px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
   color: var(--contrast-color);
-  background: rgba(31, 31, 36, 0.7);
+  background: color-mix(in srgb, var(--dark-color) 70%, transparent);
 }
 
 .gallery-empty {
@@ -1109,12 +1141,12 @@ section,
   margin: 0;
   padding: 0;
   border: 0;
-  background: rgba(15, 15, 18, 0.94);
-  color: #fff;
+  background: var(--lightbox-background);
+  color: var(--contrast-color);
 }
 
 .lightbox::backdrop {
-  background: rgba(15, 15, 18, 0.94);
+  background: var(--lightbox-background);
 }
 
 .lightbox[open] {
@@ -1162,7 +1194,7 @@ section,
   border-radius: 50%;
   border: 0;
   font-size: 26px;
-  color: #fff;
+  color: var(--contrast-color);
   background: rgba(255, 255, 255, 0.1);
   cursor: pointer;
   transition: background 0.3s;
@@ -1214,9 +1246,6 @@ section,
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--surface-color);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
   overflow: hidden;
 }
 
@@ -1224,7 +1253,7 @@ section,
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden; /* pilnuje proporcji niezależnie od wymiarów zdjęcia */
-  background: #e8e8e8;
+  background: var(--muted-background);
 }
 
 .event-card .event-img img {
@@ -1244,7 +1273,7 @@ section,
   line-height: 1;
   color: var(--contrast-color);
   background: var(--accent-color);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-badge);
 }
 
 .event-card .event-date .day {
@@ -1266,7 +1295,7 @@ section,
   top: 14px;
   right: 14px;
   padding: 3px 12px;
-  border-radius: 50px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
   color: var(--default-color);
   background: rgba(255, 255, 255, 0.92);
@@ -1322,7 +1351,7 @@ section,
 }
 
 .event-card.is-past .event-date {
-  background: #6c6c78;
+  background: var(--muted-color);
 }
 
 .event-card.is-past .event-actions {
@@ -1342,15 +1371,6 @@ section,
 
 .faq-nav a {
   padding: 6px 18px;
-  border-radius: 50px;
-  font-size: 15px;
-  border: 2px solid color-mix(in srgb, var(--default-color), transparent 85%);
-  color: var(--default-color);
-}
-
-.faq-nav a:hover {
-  border-color: var(--accent-color);
-  color: var(--accent-color);
 }
 
 .faq-group {
@@ -1378,7 +1398,7 @@ section,
 .faq-item {
   background: var(--surface-color);
   border-radius: var(--radius);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-sm);
   margin-bottom: 12px;
   border-left: 4px solid transparent;
   transition: border-color 0.3s;
@@ -1490,7 +1510,7 @@ section,
 .contact .info-item {
   height: 100%;
   background-color: var(--surface-color);
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-soft);
   border-radius: var(--radius);
   padding: 20px 30px;
 }
@@ -1524,9 +1544,6 @@ section,
 
 .contact-panel {
   height: 100%;
-  background: var(--surface-color);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
   padding: 30px;
 }
 
