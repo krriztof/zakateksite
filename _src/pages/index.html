@@ -76,7 +76,8 @@ opis: Restauracja Zakątek w Gorzowie - domowa kuchnia polska, sale na przyjęci
 
       <div class="container">
         <div class="row gy-4" data-events-upcoming="3">
-{{> wydarzenia}}
+          {{!-- Wydarzenia edytujesz w _src/data/wydarzenia.json --}}
+          {{wydarzenia}}
         </div>
         <div class="text-center mt-5">
           <a href="aktualnosci.html" class="btn-outline">Wszystkie wydarzenia <i class="bi bi-arrow-right"></i></a>
@@ -92,11 +93,9 @@ opis: Restauracja Zakątek w Gorzowie - domowa kuchnia polska, sale na przyjęci
       </div>
 
       <div class="container" data-reveal>
+        {{!-- Zdjęcia zajawki: wpisy z "naGlownej" w _src/data/galeria.json --}}
         <ul class="gallery-grid gallery-preview list-unstyled mb-0">
-          <li class="gallery-item"><a href="assets/img/gallery/gallery-1.jpg" data-lightbox="home"><img src="assets/img/gallery/gallery-1.jpg" width="1200" height="1600" loading="lazy" alt="Dwa desery z kruszonką i borówkami na niebieskich talerzach"></a></li>
-          <li class="gallery-item"><a href="assets/img/gallery/gallery-3.jpg" data-lightbox="home"><img src="assets/img/gallery/gallery-3.jpg" width="1600" height="1200" loading="lazy" alt="Długi stół nakryty białym obrusem, przygotowany na przyjęcie"></a></li>
-          <li class="gallery-item"><a href="assets/img/gallery/gallery-4.jpg" data-lightbox="home"><img src="assets/img/gallery/gallery-4.jpg" width="1200" height="1600" loading="lazy" alt="Dwupiętrowy tort urodzinowy z czerwonymi różami i świeczkami 95"></a></li>
-          <li class="gallery-item"><a href="assets/img/gallery/gallery-2.jpg" data-lightbox="home"><img src="assets/img/gallery/gallery-2.jpg" width="1200" height="1600" loading="lazy" alt="Herbata z pomarańczą i goździkami oraz cappuccino z latte art"></a></li>
+          {{galeriaGlowna}}
         </ul>
         <div class="text-center mt-5">
           <a href="galeria.html" class="btn-outline">Zobacz całą galerię <i class="bi bi-arrow-right"></i></a>

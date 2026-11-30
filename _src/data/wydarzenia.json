@@ -1,0 +1,106 @@
+{
+  "_instrukcja": [
+    "Każde wydarzenie to jeden blok { ... } na liście \"wydarzenia\". Kolejność nie ma znaczenia - strona sortuje je wg daty.",
+    "Wymagane: tytul, od, opis, przycisk oraz temat (albo drugiPrzycisk).",
+    "od / do: data RRRR-MM-DD. \"do\" podaj tylko dla wydarzeń kilkudniowych. Samo RRRR-MM (np. 2027-05) = cały miesiąc.",
+    "Plakietka z datą i tekst typu \"niedziela, 6 grudnia 2026\" tworzą się same. dataOpis zastępuje ten tekst własnym.",
+    "Po dacie zakończenia karta automatycznie dostaje oznaczenie \"Zakończone\". Stare wydarzenia można po prostu usunąć.",
+    "Opcjonalne: etykieta (np. \"Dla dzieci\"), godziny, osoby, cena, dodatkowo: { \"ikona\": nazwa ikony Bootstrap Icons bez \"bi-\", \"tekst\": ... }.",
+    "obraz: ścieżka względem assets/img/ (np. \"wydarzenia/sylwester.jpg\"), obrazOpis: opis zdjęcia. Bez obrazu pojawi się grafika zastępcza.",
+    "przycisk: napis na czerwonym przycisku (dzwoni do restauracji). temat: temat e-maila z przycisku \"Napisz do nas\".",
+    "drugiPrzycisk: { \"tekst\": ..., \"link\": ... } zamiast przycisku e-mail, np. link do oferty.",
+    "Pola zaczynające się od _ (np. _uwaga) to notatki - nie trafiają na stronę."
+  ],
+  "wydarzenia": [
+    {
+      "tytul": "Mikołajki w Zakątku",
+      "etykieta": "Dla dzieci",
+      "od": "2026-12-06",
+      "godziny": "13:00 - 16:00",
+      "opis": "Rodzinny obiad, kącik plastyczny dla najmłodszych i wizyta Świętego Mikołaja z drobnymi upominkami. Liczba miejsc ograniczona, obowiązują zapisy.",
+      "przycisk": "Zapisz się",
+      "temat": "Zapisy: Mikołajki 2026"
+    },
+    {
+      "tytul": "Wigilie firmowe",
+      "etykieta": "Firmy",
+      "od": "2026-12-01",
+      "do": "2026-12-23",
+      "osoby": "od 10 do 80 osób",
+      "opis": "Tradycyjne potrawy wigilijne, świąteczny wystrój sali i obsługa kelnerska. Ostatnie wolne terminy w tygodniu - zapytaj o dostępność.",
+      "obraz": "gallery/gallery-5.jpg",
+      "obrazOpis": "Świątecznie udekorowany bar z kawą i herbatą",
+      "przycisk": "Zarezerwuj termin",
+      "temat": "Wigilia firmowa - zapytanie"
+    },
+    {
+      "_uwaga": "DO WERYFIKACJI: cena",
+      "tytul": "Sylwester 2026/2027",
+      "etykieta": "Bal",
+      "od": "2026-12-31",
+      "godziny": "od 20:00",
+      "cena": "450 zł / para",
+      "opis": "Kolacja serwowana, ciepłe dania o północy, szampan, muzyka do białego rana i ścianka do zdjęć. Rezerwacja potwierdzana po wpłacie zaliczki.",
+      "obraz": "gallery/gallery-6.jpg",
+      "obrazOpis": "Ścianka sylwestrowa z balonami",
+      "przycisk": "Zarezerwuj",
+      "temat": "Sylwester 2026/2027 - rezerwacja"
+    },
+    {
+      "tytul": "Dzień Babci i Dziadka",
+      "etykieta": "Rodzina",
+      "od": "2027-01-24",
+      "godziny": "12:00 - 18:00",
+      "opis": "Niedzielny obiad w gronie rodziny - dla Babć i Dziadków domowe ciasto i kawa od nas. Polecamy wcześniejszą rezerwację stolika.",
+      "przycisk": "Zarezerwuj stolik",
+      "temat": "Obiad - Dzień Babci i Dziadka"
+    },
+    {
+      "tytul": "Tłusty Czwartek",
+      "etykieta": "Na wynos",
+      "od": "2027-02-04",
+      "dodatkowo": {
+        "ikona": "basket2",
+        "tekst": "zamówienia do 2 lutego"
+      },
+      "opis": "Domowe pączki z różą i faworki - na miejscu i na wynos. Większe zamówienia (np. dla firm) przyjmujemy z wyprzedzeniem.",
+      "przycisk": "Zamów",
+      "temat": "Zamówienie: pączki na Tłusty Czwartek"
+    },
+    {
+      "_uwaga": "DO WERYFIKACJI: cena",
+      "tytul": "Kolacja walentynkowa",
+      "etykieta": "Dla par",
+      "od": "2027-02-14",
+      "godziny": "od 17:00",
+      "cena": "180 zł / para",
+      "opis": "Trzydaniowe menu przy świecach i lampka wina na powitanie. Stoliki dla dwojga - prosimy o wcześniejszą rezerwację.",
+      "przycisk": "Zarezerwuj",
+      "temat": "Walentynki 2027 - rezerwacja stolika"
+    },
+    {
+      "tytul": "Dzień Kobiet",
+      "etykieta": "Promocja",
+      "od": "2027-03-08",
+      "godziny": "12:00 - 22:00",
+      "opis": "Przez cały dzień każda Pani zamawiająca danie główne otrzymuje deser od nas. Idealna okazja na spotkanie z przyjaciółkami.",
+      "przycisk": "Zarezerwuj stolik",
+      "temat": "Dzień Kobiet - rezerwacja stolika"
+    },
+    {
+      "tytul": "Komunie 2027 - zapisy",
+      "etykieta": "Zapisy",
+      "od": "2027-05",
+      "dataOpis": "maj 2027 - wszystkie weekendy",
+      "osoby": "przyjęcia do 80 osób",
+      "opis": "Przyjmujemy rezerwacje na przyjęcia komunijne w 2027 roku. Terminy majowe znikają najszybciej - zadzwoń i zarezerwuj datę wstępnie.",
+      "obraz": "gallery/gallery-3.jpg",
+      "obrazOpis": "Długi stół nakryty białym obrusem, przygotowany na przyjęcie",
+      "przycisk": "Zapytaj o termin",
+      "drugiPrzycisk": {
+        "tekst": "Zobacz ofertę",
+        "link": "oferta.html#przyjecia"
+      }
+    }
+  ]
+}

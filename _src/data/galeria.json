@@ -1,0 +1,41 @@
+{
+  "_instrukcja": [
+    "Jedno zdjęcie = jeden wpis na liście \"zdjecia\". Kolejność na liście = kolejność w galerii.",
+    "plik: ścieżka względem assets/img/ (np. \"galeria/dania/pierogi.jpg\"). Wymiary zdjęcia strona odczyta sama.",
+    "opis: co widać na zdjęciu (dla niewidomych i Google). podpis: krótki tytuł widoczny w powiększeniu.",
+    "kategoria: jedna z kluczy w \"kategorie\". Nowa kategoria = nowy wpis w \"kategorie\" (pojawi się też nowy przycisk filtra).",
+    "Wpis bez \"plik\" pokazuje grafikę zastępczą \"Zdjęcie wkrótce\" - wystarczy później dopisać plik i opis.",
+    "naGlownej: 1-4 = zdjęcie pojawia się w zajawce galerii na stronie głównej, w podanej kolejności."
+  ],
+  "kategorie": {
+    "dania": "Dania",
+    "sale": "Sale",
+    "przyjecia": "Przyjęcia"
+  },
+  "zdjecia": [
+    { "kategoria": "dania", "plik": "gallery/gallery-1.jpg", "opis": "Dwa desery z kruszonką i borówkami na niebieskich talerzach", "podpis": "Desery z kruszonką i świeżymi borówkami", "naGlownej": 1 },
+    { "kategoria": "dania", "plik": "gallery/gallery-2.jpg", "opis": "Herbata z pomarańczą i goździkami oraz cappuccino z latte art", "podpis": "Rozgrzewająca herbata i cappuccino", "naGlownej": 4 },
+    { "kategoria": "dania", "podpis": "Rosół z domowym makaronem" },
+    { "kategoria": "dania", "podpis": "Kotlet schabowy z ziemniakami i kapustą" },
+    { "kategoria": "dania", "podpis": "Pierogi ruskie ze skwarkami" },
+    { "kategoria": "dania", "podpis": "Żurek w chlebie" },
+    { "kategoria": "dania", "podpis": "Placki ziemniaczane z gulaszem" },
+    { "kategoria": "dania", "podpis": "Pstrąg pieczony z warzywami" },
+    { "kategoria": "dania", "podpis": "Sernik domowy" },
+    { "kategoria": "dania", "podpis": "Zestaw obiadowy dnia" },
+    { "kategoria": "sale", "plik": "about-restaurant.jpg", "opis": "Wnętrze Restauracji Zakątek", "podpis": "Sala restauracyjna" },
+    { "kategoria": "sale", "plik": "gallery/gallery-3.jpg", "opis": "Długi stół nakryty białym obrusem, przygotowany na przyjęcie", "podpis": "Stół przygotowany na przyjęcie rodzinne", "naGlownej": 2 },
+    { "kategoria": "sale", "plik": "about-events.jpg", "opis": "Sala przygotowana na przyjęcie w Zakątku", "podpis": "Sala Główna w aranżacji bankietowej" },
+    { "kategoria": "sale", "plik": "gallery/gallery-5.jpg", "opis": "Stanowisko z kawą i herbatą przy barze w świątecznym wystroju", "podpis": "Bar w świątecznej odsłonie" },
+    { "kategoria": "sale", "podpis": "Sala Kominkowa" },
+    { "kategoria": "sale", "podpis": "Ogródek letni" },
+    { "kategoria": "przyjecia", "plik": "gallery/gallery-4.jpg", "opis": "Dwupiętrowy tort urodzinowy z czerwonymi różami i świeczkami 95", "podpis": "Tort na 95. urodziny", "naGlownej": 3 },
+    { "kategoria": "przyjecia", "plik": "gallery/gallery-6.jpg", "opis": "Ścianka sylwestrowa z balonami i złotym napisem 2026", "podpis": "Ścianka na balu sylwestrowym" },
+    { "kategoria": "przyjecia", "podpis": "Dekoracja stołu komunijnego" },
+    { "kategoria": "przyjecia", "podpis": "Przyjęcie z okazji chrztu" },
+    { "kategoria": "przyjecia", "podpis": "Osiemnastka" },
+    { "kategoria": "przyjecia", "podpis": "Wigilia firmowa" },
+    { "kategoria": "przyjecia", "podpis": "Słodki stół" },
+    { "kategoria": "przyjecia", "podpis": "Jubileusz 50-lecia ślubu" }
+  ]
+}
