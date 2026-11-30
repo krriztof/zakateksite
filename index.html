@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Zakątek - Restauracja</title>
+  <meta name="description" content="Restauracja Zakątek - wyjątkowe smaki w przytulnej atmosferze.">
+  <meta name="keywords" content="restauracja, jedzenie, zakątek, kuchnia polska, lokalne smaki">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Inter:wght@400;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+</head>
+
+<body class="index-page">
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header d-flex align-items-center">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <a href="#hero" class="logo d-flex align-items-center me-auto me-xl-0">
+        <span class="sitename">Zakątek</span><span>.</span>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#hero" class="active">Strona główna</a></li>
+          <li><a href="#about">O nas</a></li>
+          <li><a href="#gallery">Galeria</a></li>
+          <li><a href="#contact">Kontakt</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ======= Hero Section ======= -->
+    <section id="hero" class="hero section">
+      <div class="container">
+        <div class="row gy-4 justify-content-center justify-content-lg-between">
+          <div class="col-lg-5 order-2 order-lg-1 d-flex flex-column justify-content-center">
+            <h1 data-aos="fade-up">Witamy w Restauracji Zakątek</h1>
+            <p data-aos="fade-up" data-aos-delay="100">Wyjątkowe smaki w przytulnej atmosferze.</p>
+            <div class="d-flex" data-aos="fade-up" data-aos-delay="200">
+              <a href="assets/img/menu.pdf" target="_blank" class="btn-get-started">Sprawdź Menu</a>
+              <a href="#contact" class="btn-watch-video d-flex align-items-center"><i class="bi bi-envelope"></i><span>Kontakt</span></a>
+            </div>
+          </div>
+          <div class="col-lg-5 order-1 order-lg-2 hero-img" data-aos="zoom-out">
+            <img src="assets/img/logo.png" width="500" height="500" alt="Logo Restauracji Zakątek">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= About Section ======= -->
+    <section id="about" class="about section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>O nas</h2>
+        <p><span>Poznaj naszą</span> <span class="description-title">ofertę</span></p>
+      </div>
+
+      <div class="container">
+        <div class="row gy-4">
+          <!-- Restauracja -->
+          <div class="col-md-6 d-flex flex-column align-items-center" data-aos="fade-up" data-aos-delay="100">
+            <img src="assets/img/about-restaurant.jpg" width="1600" height="1200" loading="lazy" class="img-fluid rounded mb-3" alt="Wnętrze Restauracji Zakątek">
+            <h3>Restauracja</h3>
+            <p class="text-center">Domowe smaki kuchni polskiej w przytulnym wnętrzu. Zapraszamy na obiad, kolację i spotkania z bliskimi.</p>
+          </div>
+
+          <!-- Eventy -->
+          <div class="col-md-6 d-flex flex-column align-items-center" data-aos="fade-up" data-aos-delay="200">
+            <img src="assets/img/about-events.jpg" width="1600" height="1200" loading="lazy" class="img-fluid rounded mb-3" alt="Sala przygotowana na przyjęcie w Zakątku">
+            <h3>Eventy</h3>
+            <p class="text-center">Organizujemy przyjęcia rodzinne, urodziny, jubileusze i spotkania firmowe. Skontaktuj się z nami, aby omówić szczegóły.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Gallery Section ======= -->
+    <section id="gallery" class="gallery section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Galeria</h2>
+        <p><span>Zobacz</span> <span class="description-title">nasze wnętrze i dania</span></p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": {"delay": 5000},
+              "slidesPerView": "auto",
+              "centeredSlides": true,
+              "pagination": {"el": ".swiper-pagination", "type": "bullets", "clickable": true},
+              "breakpoints": {
+                "320": {"slidesPerView": 1, "spaceBetween": 0},
+                "768": {"slidesPerView": 3, "spaceBetween": 20},
+                "1200": {"slidesPerView": 5, "spaceBetween": 20}
+              }
+            }
+          </script>
+          <div class="swiper-wrapper align-items-center">
+            <div class="swiper-slide"><a class="glightbox" data-gallery="gallery" href="assets/img/gallery/gallery-1.jpg"><img src="assets/img/gallery/gallery-1.jpg" width="1200" height="1600" loading="lazy" class="img-fluid" alt="Dwa desery z kruszonką i borówkami na niebieskich talerzach"></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="gallery" href="assets/img/gallery/gallery-2.jpg"><img src="assets/img/gallery/gallery-2.jpg" width="1200" height="1600" loading="lazy" class="img-fluid" alt="Herbata z pomarańczą i goździkami oraz cappuccino z latte art"></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="gallery" href="assets/img/gallery/gallery-3.jpg"><img src="assets/img/gallery/gallery-3.jpg" width="1600" height="1200" loading="lazy" class="img-fluid" alt="Długi stół nakryty białym obrusem, przygotowany na przyjęcie"></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="gallery" href="assets/img/gallery/gallery-4.jpg"><img src="assets/img/gallery/gallery-4.jpg" width="1200" height="1600" loading="lazy" class="img-fluid" alt="Dwupiętrowy tort urodzinowy z czerwonymi różami i świeczkami 95"></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="gallery" href="assets/img/gallery/gallery-5.jpg"><img src="assets/img/gallery/gallery-5.jpg" width="1600" height="1200" loading="lazy" class="img-fluid" alt="Stanowisko z kawą i herbatą przy barze w świątecznym wystroju"></a></div>
+            <div class="swiper-slide"><a class="glightbox" data-gallery="gallery" href="assets/img/gallery/gallery-6.jpg"><img src="assets/img/gallery/gallery-6.jpg" width="1200" height="1600" loading="lazy" class="img-fluid" alt="Ścianka sylwestrowa z balonami i złotym napisem 2026"></a></div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Contact Section ======= -->
+    <section id="contact" class="contact section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Kontakt</h2>
+        <p><span>Skontaktuj się z</span> <span class="description-title">nami</span></p>
+      </div>
+
+      <div class="container">
+        <div class="map mb-5">
+          <iframe title="Mapa dojazdu do Restauracji Zakątek" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2578.508950261636!2d19.29190737663463!3d50.044560418037735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47169a0e95dcbff3%3A0x6e237f44a7dd4412!2sO%C5%9Bwi%C4%99cimska%20175%2C%2032-660%20Gorz%C3%B3w!5e0!3m2!1spl!2spl!4v1739219999999"></iframe>
+        </div>
+        <div class="row gy-4">
+          <div class="col-md-6">
+            <div class="info-item d-flex align-items-center"><i class="icon bi bi-geo-alt flex-shrink-0"></i>
+              <div><h3>Adres</h3><p>Oświęcimska 175, 32-660 Gorzów</p></div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="info-item d-flex align-items-center"><i class="icon bi bi-telephone flex-shrink-0"></i>
+              <div><h3>Telefon</h3><p><a href="tel:+48609526066">+48 609 526 066</a></p></div>
+            </div>
+          </div>
+
+
+          <div class="col-md-6">
+            <div class="info-item d-flex align-items-center"><i class="icon bi bi-envelope flex-shrink-0"></i>
+              <div><h3>Email</h3><p><a href="mailto:restauracja.zakatek32@interia.pl">restauracja.zakatek32@interia.pl</a></p></div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="info-item d-flex align-items-center"><i class="icon bi bi-clock flex-shrink-0"></i>
+              <div>
+                <h3>Godziny otwarcia</h3>
+                <p><strong>Poniedziałek - Niedziela:</strong> 12:00 - 22:00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer dark-background">
+    <div class="container copyright text-center mt-4">
+      <p>© <span id="current-year">2026</span> <strong class="px-1 sitename">Zakątek</strong> <span>Wszystkie prawa zastrzeżone</span></p>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
