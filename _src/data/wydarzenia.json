@@ -28,7 +28,7 @@
       "do": "2026-12-23",
       "osoby": "od 10 do 80 osób",
       "opis": "Tradycyjne potrawy wigilijne, świąteczny wystrój sali i obsługa kelnerska. Ostatnie wolne terminy w tygodniu - zapytaj o dostępność.",
-      "obraz": "gallery/gallery-5.jpg",
+      "obraz": "galeria/sale/bar-swiateczny.jpg",
       "obrazOpis": "Świątecznie udekorowany bar z kawą i herbatą",
       "przycisk": "Zarezerwuj termin",
       "temat": "Wigilia firmowa - zapytanie"
@@ -41,7 +41,7 @@
       "godziny": "od 20:00",
       "cena": "450 zł / para",
       "opis": "Kolacja serwowana, ciepłe dania o północy, szampan, muzyka do białego rana i ścianka do zdjęć. Rezerwacja potwierdzana po wpłacie zaliczki.",
-      "obraz": "gallery/gallery-6.jpg",
+      "obraz": "galeria/przyjecia/scianka-sylwestrowa.jpg",
       "obrazOpis": "Ścianka sylwestrowa z balonami",
       "przycisk": "Zarezerwuj",
       "temat": "Sylwester 2026/2027 - rezerwacja"
@@ -94,7 +94,7 @@
       "dataOpis": "maj 2027 - wszystkie weekendy",
       "osoby": "przyjęcia do 80 osób",
       "opis": "Przyjmujemy rezerwacje na przyjęcia komunijne w 2027 roku. Terminy majowe znikają najszybciej - zadzwoń i zarezerwuj datę wstępnie.",
-      "obraz": "gallery/gallery-3.jpg",
+      "obraz": "galeria/sale/stol-na-przyjecie.jpg",
       "obrazOpis": "Długi stół nakryty białym obrusem, przygotowany na przyjęcie",
       "przycisk": "Zapytaj o termin",
       "drugiPrzycisk": {

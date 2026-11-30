@@ -1,0 +1,7 @@
+# Ustawienia GitHub Pages: pliki robocze, które nie mają być publikowane.
+# (Folder _src jest pomijany automatycznie, bo zaczyna się od podkreślnika.)
+exclude:
+  - README.md
+  - build.js
+  - package.json
+  - assets/img/wydarzenia/README.txt

@@ -6,8 +6,8 @@
   "kodMiasto": "32-660 Gorzów",
   "dniOtwarcia": "Poniedziałek - Niedziela",
   "godziny": "12:00 - 22:00",
-  "menuPdf": "assets/img/menu.pdf",
-  "menuOkolicznosciowePdf": "assets/img/menuokol.pdf",
+  "menuPdf": "assets/pdf/menu.pdf",
+  "menuOkolicznosciowePdf": "assets/pdf/menu-okolicznosciowe.pdf",
   "nawigacja": [
     { "plik": "index.html", "nazwa": "Strona główna" },
     { "plik": "oferta.html", "nazwa": "Oferta" },
