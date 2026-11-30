@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - najczęściej zadawane pytania | Restauracja Zakątek</title>
+  <meta name="description" content="Odpowiedzi na pytania o rezerwację sali, menu, zaliczkę, liczbę gości i organizację przyjęć w Restauracji Zakątek.">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Favicon -->
+  <link href="assets/img/logo.png" rel="icon">
+  <link href="assets/img/logo.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Inter:wght@400;500;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+
+  <!-- CSS: siatka Bootstrap + ikony + wspólny arkusz strony -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- JS: wspólny skrypt strony -->
+  <script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <!-- ======= Nagłówek (wspólny dla wszystkich podstron) ======= -->
+  <header id="header" class="header sticky-top d-flex align-items-center">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0" aria-label="Zakątek - strona główna">
+        <span class="sitename">Zakątek</span><span>.</span>
+      </a>
+
+      <nav id="navmenu" class="navmenu" aria-label="Menu główne">
+        <ul id="navmenu-list">
+          <li><a href="index.html">Strona główna</a></li>
+          <li><a href="oferta.html">Oferta</a></li>
+          <li><a href="galeria.html">Galeria</a></li>
+          <li><a href="aktualnosci.html">Aktualności</a></li>
+          <li><a href="faq.html" class="active" aria-current="page">FAQ</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+        <button type="button" class="mobile-nav-toggle d-xl-none" aria-label="Otwórz menu" aria-expanded="false" aria-controls="navmenu-list"><i class="bi bi-list"></i></button>
+      </nav>
+
+      <a class="btn-getstarted" href="tel:+48609526066"><i class="bi bi-telephone"></i><span>609 526 066</span></a>
+
+    </div>
+  </header>
+
+  <main id="main" class="main">
+
+    <!-- ======= Nagłówek podstrony ======= -->
+    <div class="page-title">
+      <div class="container">
+        <h1>Najczęściej zadawane pytania</h1>
+        <p class="page-lead">Wszystko, co warto wiedzieć przed rezerwacją sali i organizacją przyjęcia.</p>
+        <nav class="breadcrumbs" aria-label="Okruszki">
+          <ol>
+            <li><a href="index.html">Strona główna</a></li>
+            <li aria-current="page">FAQ</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!--
+      JAK DODAĆ PYTANIE: skopiuj cały blok <div class="faq-item" id="...">...</div> i nadaj mu NOWE, unikalne
+      id (np. "parking"), a w przycisku aria-controls i w odpowiedzi id="faq-a-..." zmień na tę samą nazwę.
+      DO WERYFIKACJI: kwoty, terminy i zasady w odpowiedziach są przykładowe.
+    -->
+    <section id="faq" class="section light-background">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-10 col-xl-9">
+
+            <nav class="faq-nav" aria-label="Kategorie pytań">
+              <a href="#rezerwacja">Rezerwacja</a>
+              <a href="#menu">Menu</a>
+              <a href="#platnosci">Zaliczka i płatności</a>
+              <a href="#goscie">Liczba gości</a>
+              <a href="#organizacja">Organizacja</a>
+            </nav>
+
+            <div class="faq-toolbar">
+              <button type="button" data-faq-toggle-all>Rozwiń wszystkie</button>
+            </div>
+
+            <div class="faq-group" id="rezerwacja">
+              <h2><i class="bi bi-calendar-check" aria-hidden="true"></i> Rezerwacja</h2>
+
+              <div class="faq-item" id="z-jakim-wyprzedzeniem">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-z-jakim-wyprzedzeniem">Z jakim wyprzedzeniem trzeba zarezerwować salę?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-z-jakim-wyprzedzeniem">
+                  <div class="faq-answer-inner"><div>
+                    <p>To zależy od okazji i terminu. Na komunie, wesela i przyjęcia w majowe weekendy warto zgłosić się nawet 6-12 miesięcy wcześniej - te daty rezerwujemy najszybciej. Na urodziny, chrzciny czy spotkania rodzinne zwykle wystarczą 3-4 tygodnie.</p>
+                    <p>Konsolacje przyjmujemy także z jedno- lub dwudniowym wyprzedzeniem - zadzwoń, a zrobimy wszystko, by pomóc.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="jak-zarezerwowac">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-jak-zarezerwowac">Jak mogę zarezerwować termin?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-jak-zarezerwowac">
+                  <div class="faq-answer-inner"><div>
+                    <p>Najszybciej telefonicznie pod numerem <a href="tel:+48609526066">609 526 066</a>. Możesz też napisać na <a href="mailto:restauracja.zakatek32@interia.pl">restauracja.zakatek32@interia.pl</a> lub odwiedzić nas osobiście w godzinach otwarcia.</p>
+                    <p>Po rozmowie blokujemy termin wstępnie na 7 dni. Rezerwacja staje się wiążąca po wpłacie zaliczki.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="ogladanie-sali">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-ogladanie-sali">Czy mogę obejrzeć salę przed rezerwacją?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-ogladanie-sali">
+                  <div class="faq-answer-inner"><div>
+                    <p>Oczywiście. Zapraszamy w godzinach otwarcia restauracji - najlepiej po wcześniejszym telefonie, żebyśmy mieli czas pokazać salę, przykładowe ustawienie stołów i porozmawiać o menu.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="stolik">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-stolik">Czy trzeba rezerwować stolik na zwykły obiad?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-stolik">
+                  <div class="faq-answer-inner"><div>
+                    <p>W tygodniu zwykle nie ma takiej potrzeby. W weekendy, święta i dni takie jak Dzień Matki czy Walentynki polecamy rezerwację - część sali bywa wtedy zajęta przez przyjęcia.</p>
+                  </div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-group" id="menu">
+              <h2><i class="bi bi-journal-text" aria-hidden="true"></i> Menu</h2>
+
+              <div class="faq-item" id="menu-indywidualne">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-menu-indywidualne">Czy menu na przyjęcie można dopasować do naszych potrzeb?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-menu-indywidualne">
+                  <div class="faq-answer-inner"><div>
+                    <p>Tak. Punktem wyjścia jest nasze <a href="assets/img/menuokol.pdf" target="_blank" rel="noopener">menu okolicznościowe (PDF)</a>, ale dania możemy wymieniać, łączyć zestawy i dopasować liczbę posiłków do długości przyjęcia - od samego obiadu z deserem po pełną kolację z ciepłymi daniami i zimną płytą.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="diety">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-diety">Czy przygotujecie dania wegetariańskie, bezglutenowe lub dla alergików?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-diety">
+                  <div class="faq-answer-inner"><div>
+                    <p>Tak. Prosimy o informację o dietach i alergiach najpóźniej 7 dni przed przyjęciem, razem z liczbą osób, których dotyczą. Każdą taką porcję przygotowujemy i podajemy osobno.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="menu-dzieci">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-menu-dzieci">Czy jest menu dla dzieci?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-menu-dzieci">
+                  <div class="faq-answer-inner"><div>
+                    <p>Tak - dla najmłodszych przygotowujemy mniejsze porcje i dania, które dzieci lubią najbardziej (np. rosół, nuggetsy z kurczaka, frytki, naleśniki). Zasady rozliczenia porcji dziecięcych opisujemy w pytaniu o <a href="faq.html#dzieci">liczenie dzieci</a>.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="wlasny-tort">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-wlasny-tort">Czy możemy przynieść własny tort lub ciasta?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-wlasny-tort">
+                  <div class="faq-answer-inner"><div>
+                    <p>Tak. Ze względu na przepisy sanitarne prosimy, aby tort i ciasta pochodziły z cukierni lub piekarni i miały dowód zakupu. Przechowamy je w chłodni, podamy w odpowiednim momencie i pokroimy dla gości.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="wlasny-alkohol">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-wlasny-alkohol">Czy można wnieść własny alkohol?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-wlasny-alkohol">
+                  <div class="faq-answer-inner"><div>
+                    <p>Na przyjęcia okolicznościowe w salach - tak. Zapewniamy schłodzenie, szkło i serwis. Alkohol można też zamówić u nas; chętnie przygotujemy wycenę.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="degustacja">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-degustacja">Czy przed przyjęciem można zrobić degustację?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-degustacja">
+                  <div class="faq-answer-inner"><div>
+                    <p>Przy większych przyjęciach (np. komunie, wesela) organizujemy degustację wybranych dań z menu. Termin ustalamy indywidualnie, zwykle 3-6 tygodni przed uroczystością.</p>
+                  </div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-group" id="platnosci">
+              <h2><i class="bi bi-cash-coin" aria-hidden="true"></i> Zaliczka i płatności</h2>
+
+              <div class="faq-item" id="zaliczka">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-zaliczka">Ile wynosi zaliczka i kiedy trzeba ją wpłacić?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-zaliczka">
+                  <div class="faq-answer-inner"><div>
+                    <p>Zaliczka wynosi <strong>30% szacunkowej wartości przyjęcia</strong> (nie mniej niż 300 zł) i należy ją wpłacić w ciągu 7 dni od rezerwacji wstępnej - gotówką na miejscu lub przelewem. Kwota zaliczki jest w całości odliczana od końcowego rachunku.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="zwrot-zaliczki">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-zwrot-zaliczki">Co z zaliczką, jeśli musimy odwołać przyjęcie lub zmienić termin?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-zwrot-zaliczki">
+                  <div class="faq-answer-inner"><div>
+                    <ul>
+                    <li>Przy rezygnacji <strong>na więcej niż 30 dni</strong> przed przyjęciem zwracamy zaliczkę lub przenosimy ją na inny termin.</li>
+                    <li>Przy rezygnacji w terminie krótszym niż 30 dni zaliczka nie podlega zwrotowi, ponieważ rezerwujemy już produkty i obsługę.</li>
+                    <li>Zmianę daty w miarę wolnych terminów staramy się zawsze uwzględnić bez dodatkowych kosztów.</li>
+                    </ul>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="formy-platnosci">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-formy-platnosci">Jak i kiedy rozliczamy przyjęcie? Czy wystawiacie faktury?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-formy-platnosci">
+                  <div class="faq-answer-inner"><div>
+                    <p>Rozliczenie następuje w dniu przyjęcia, po jego zakończeniu. Przyjmujemy gotówkę, karty płatnicze i BLIK; na życzenie możliwy jest przelew. Na prośbę wystawiamy fakturę VAT - prosimy o podanie danych firmy przed przyjęciem.</p>
+                  </div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-group" id="goscie">
+              <h2><i class="bi bi-people" aria-hidden="true"></i> Liczba gości</h2>
+
+              <div class="faq-item" id="min-max-gosci">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-min-max-gosci">Jaka jest minimalna i maksymalna liczba gości?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-min-max-gosci">
+                  <div class="faq-answer-inner"><div>
+                    <p>W Sali Kominkowej organizujemy przyjęcia od 10 do 30 osób, a w Sali Głównej - do 80 osób. Mniejsze spotkania (do 10 osób) przygotowujemy przy zarezerwowanych stolikach w sali restauracyjnej. Szczegóły sal znajdziesz w <a href="oferta.html#sale">ofercie</a>.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="potwierdzenie-gosci">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-potwierdzenie-gosci">Do kiedy trzeba potwierdzić ostateczną liczbę gości?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-potwierdzenie-gosci">
+                  <div class="faq-answer-inner"><div>
+                    <p>Ostateczną liczbę dorosłych i dzieci prosimy potwierdzić <strong>najpóźniej 7 dni przed przyjęciem</strong>. Na tej podstawie zamawiamy produkty i planujemy obsługę.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="mniej-gosci">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-mniej-gosci">Co jeśli przyjdzie mniej gości, niż potwierdziliśmy?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-mniej-gosci">
+                  <div class="faq-answer-inner"><div>
+                    <p>Rozliczamy przyjęcie według liczby potwierdzonej 7 dni wcześniej, ponieważ jedzenie jest przygotowywane dla wszystkich zgłoszonych osób. Jeśli gości będzie więcej - doliczamy ich według faktycznej liczby. Niewykorzystane jedzenie chętnie zapakujemy na wynos.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="dzieci">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-dzieci">Jak liczone są dzieci?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-dzieci">
+                  <div class="faq-answer-inner"><div>
+                    <ul>
+                    <li>Dzieci <strong>do 3 lat</strong> - bezpłatnie (bez osobnej porcji).</li>
+                    <li>Dzieci <strong>od 4 do 10 lat</strong> - porcja dziecięca za 50% ceny menu.</li>
+                    <li>Dzieci <strong>powyżej 10 lat</strong> - jak osoby dorosłe.</li>
+                    </ul>
+                  </div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-group" id="organizacja">
+              <h2><i class="bi bi-balloon" aria-hidden="true"></i> Organizacja przyjęcia</h2>
+
+              <div class="faq-item" id="czas-trwania">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-czas-trwania">Ile może trwać przyjęcie?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-czas-trwania">
+                  <div class="faq-answer-inner"><div>
+                    <p>Przyjęcia w ciągu dnia (np. komunie, chrzciny) trwają zwykle 4-6 godzin. Standardowo sala jest do dyspozycji do 22:00. Przedłużenie przyjęcia po godzinach otwarcia jest możliwe po wcześniejszym uzgodnieniu.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="dekoracje">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-dekoracje">Czy możemy samodzielnie udekorować salę?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-dekoracje">
+                  <div class="faq-answer-inner"><div>
+                    <p>Tak. Stoły nakrywamy i dekorujemy w ramach usługi, a własne dekoracje (balony, ścianka, winietki, słodki stół) można przywieźć i rozstawić w dniu przyjęcia - zwykle na 1-2 godziny przed rozpoczęciem, po ustaleniu godziny z nami. Prosimy nie używać konfetti ani zimnych ogni wewnątrz sali.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="muzyka">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-muzyka">Czy można zaprosić DJ-a, zespół lub animatora dla dzieci?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-muzyka">
+                  <div class="faq-answer-inner"><div>
+                    <p>Tak. W Sali Głównej jest miejsce do tańca i dostęp do prądu dla sprzętu nagłośnieniowego. Chętnie polecimy sprawdzonych muzyków, animatorów i fotografów, z którymi współpracujemy.</p>
+                  </div></div>
+                </div>
+              </div>
+
+              <div class="faq-item" id="parking">
+                <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a-parking">Czy przy restauracji jest parking?<i class="faq-icon bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+                <div class="faq-answer" id="faq-a-parking">
+                  <div class="faq-answer-inner"><div>
+                    <p>Tak, dla gości dostępny jest bezpłatny parking przy restauracji. Dojazd i mapę znajdziesz na stronie <a href="kontakt.html">Kontakt</a>.</p>
+                  </div></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Wezwanie do działania ======= -->
+    <section class="cta-band">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <h2>Planujesz przyjęcie?</h2>
+            <p>Zadzwoń lub napisz - sprawdzimy wolne terminy i przygotujemy propozycję menu.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="cta-actions">
+              <a class="btn-light-pill" href="tel:+48609526066"><i class="bi bi-telephone"></i> 609 526 066</a>
+              <a class="btn-ghost-pill" href="kontakt.html"><i class="bi bi-envelope"></i> Kontakt</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======= Stopka (wspólna dla wszystkich podstron) ======= -->
+  <footer id="footer" class="footer dark-background">
+    <div class="container">
+      <div class="row gy-4">
+
+        <div class="col-lg-4 col-md-6 footer-brand">
+          <a href="index.html" class="sitename">Zakątek<span>.</span></a>
+          <p class="mt-3">Domowa kuchnia polska w przytulnej atmosferze. Organizujemy przyjęcia rodzinne, jubileusze i spotkania firmowe.</p>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4>Kontakt</h4>
+          <div class="footer-item"><i class="icon bi bi-geo-alt" aria-hidden="true"></i><p>Oświęcimska 175<br>32-660 Gorzów</p></div>
+          <div class="footer-item"><i class="icon bi bi-telephone" aria-hidden="true"></i><p><a href="tel:+48609526066">+48 609 526 066</a></p></div>
+          <div class="footer-item"><i class="icon bi bi-envelope" aria-hidden="true"></i><p><a href="mailto:restauracja.zakatek32@interia.pl">restauracja.zakatek32@interia.pl</a></p></div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h4>Godziny otwarcia</h4>
+          <p><strong>Poniedziałek - Niedziela</strong><br>12:00 - 22:00</p>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4>Na skróty</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Strona główna</a></li>
+            <li><a href="oferta.html">Oferta</a></li>
+            <li><a href="galeria.html">Galeria</a></li>
+            <li><a href="aktualnosci.html">Aktualności</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+            <li><a href="assets/img/menu.pdf" target="_blank" rel="noopener">Menu (PDF)</a></li>
+            <li><a href="assets/img/menuokol.pdf" target="_blank" rel="noopener">Menu okolicznościowe</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="copyright text-center">
+        <p>© <span id="current-year">2026</span> <strong class="px-1">Zakątek</strong> Wszystkie prawa zastrzeżone</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Przewiń do góry"><i class="bi bi-arrow-up-short"></i></button>
+
+</body>
+</html>

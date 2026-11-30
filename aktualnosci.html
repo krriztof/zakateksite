@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aktualności i wydarzenia | Restauracja Zakątek</title>
+  <meta name="description" content="Nadchodzące wydarzenia w Restauracji Zakątek: wieczory tematyczne, święta, bal sylwestrowy i sezonowe propozycje.">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Favicon -->
+  <link href="assets/img/logo.png" rel="icon">
+  <link href="assets/img/logo.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Inter:wght@400;500;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+
+  <!-- CSS: siatka Bootstrap + ikony + wspólny arkusz strony -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- JS: wspólny skrypt strony -->
+  <script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <!-- ======= Nagłówek (wspólny dla wszystkich podstron) ======= -->
+  <header id="header" class="header sticky-top d-flex align-items-center">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0" aria-label="Zakątek - strona główna">
+        <span class="sitename">Zakątek</span><span>.</span>
+      </a>
+
+      <nav id="navmenu" class="navmenu" aria-label="Menu główne">
+        <ul id="navmenu-list">
+          <li><a href="index.html">Strona główna</a></li>
+          <li><a href="oferta.html">Oferta</a></li>
+          <li><a href="galeria.html">Galeria</a></li>
+          <li><a href="aktualnosci.html" class="active" aria-current="page">Aktualności</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+        <button type="button" class="mobile-nav-toggle d-xl-none" aria-label="Otwórz menu" aria-expanded="false" aria-controls="navmenu-list"><i class="bi bi-list"></i></button>
+      </nav>
+
+      <a class="btn-getstarted" href="tel:+48609526066"><i class="bi bi-telephone"></i><span>609 526 066</span></a>
+
+    </div>
+  </header>
+
+  <main id="main" class="main">
+
+    <!-- ======= Nagłówek podstrony ======= -->
+    <div class="page-title">
+      <div class="container">
+        <h1>Aktualności</h1>
+        <p class="page-lead">Nadchodzące wydarzenia, wieczory tematyczne i sezonowe propozycje Zakątka.</p>
+        <nav class="breadcrumbs" aria-label="Okruszki">
+          <ol>
+            <li><a href="index.html">Strona główna</a></li>
+            <li aria-current="page">Aktualności</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <section id="wydarzenia" class="section light-background">
+      <div class="container section-title" data-reveal>
+        <h2>Kalendarz</h2>
+        <p><span>Nadchodzące</span> <span class="description-title">wydarzenia</span></p>
+        <p class="lead-text">Na większość wydarzeń obowiązują zapisy - zadzwoń lub napisz, a zarezerwujemy dla Ciebie miejsce.</p>
+      </div>
+
+      <!--
+        JAK DODAĆ WYDARZENIE:
+        Skopiuj cały blok <div class="col-lg-4 col-md-6">...</div> i zmień:
+        - data-date="RRRR-MM-DD" - dzień zakończenia wydarzenia; po tej dacie karta automatycznie
+          dostaje oznaczenie "Zakończone" i przesuwa się na koniec listy,
+        - obrazek, dzień/miesiąc w znaczniku <time>, tytuł, opis i linki w przyciskach.
+        Pamiętaj, aby nowe wydarzenie dodać też na stronie głównej (index.html, sekcja "Najbliższe wydarzenia").
+      -->
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6" data-reveal>
+            <article class="event-card" data-date="2026-12-06">
+              <div class="event-img">
+                <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="">
+                <time class="event-date" datetime="2026-12-06"><span class="day">06</span><span class="month">gru</span></time>
+                <span class="event-badge">Dla dzieci</span>
+              </div>
+              <div class="event-body">
+                <h3>Mikołajki w Zakątku</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar-event" aria-hidden="true"></i>niedziela, 6 grudnia 2026</li>
+                  <li><i class="bi bi-clock" aria-hidden="true"></i>13:00 - 16:00</li>
+                </ul>
+                <p>Rodzinny obiad, kącik plastyczny dla najmłodszych i wizyta Świętego Mikołaja z drobnymi upominkami. Liczba miejsc ograniczona, obowiązują zapisy.</p>
+                <div class="event-actions">
+                  <a class="btn-accent btn-sm" href="tel:+48609526066"><i class="bi bi-telephone"></i> Zapisz się</a>
+                  <a class="btn-outline btn-sm" href="mailto:restauracja.zakatek32@interia.pl?subject=Zapisy%3A%20Miko%C5%82ajki%202026">Napisz do nas</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6" data-reveal data-reveal-delay="100">
+            <article class="event-card" data-date="2026-12-23">
+              <div class="event-img">
+                <img src="assets/img/gallery/gallery-5.jpg" width="1600" height="1200" loading="lazy" alt="Świątecznie udekorowany bar z kawą i herbatą">
+                <time class="event-date" datetime="2026-12-01"><span class="day">1-23</span><span class="month">gru</span></time>
+                <span class="event-badge">Firmy</span>
+              </div>
+              <div class="event-body">
+                <h3>Wigilie firmowe</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar-event" aria-hidden="true"></i>1 - 23 grudnia 2026</li>
+                  <li><i class="bi bi-people" aria-hidden="true"></i>od 10 do 80 osób</li>
+                </ul>
+                <p>Tradycyjne potrawy wigilijne, świąteczny wystrój sali i obsługa kelnerska. Ostatnie wolne terminy w tygodniu - zapytaj o dostępność.</p>
+                <div class="event-actions">
+                  <a class="btn-accent btn-sm" href="tel:+48609526066"><i class="bi bi-telephone"></i> Zarezerwuj termin</a>
+                  <a class="btn-outline btn-sm" href="mailto:restauracja.zakatek32@interia.pl?subject=Wigilia%20firmowa%20-%20zapytanie">Napisz do nas</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6" data-reveal data-reveal-delay="200">
+            <article class="event-card" data-date="2026-12-31">
+              <div class="event-img">
+                <img src="assets/img/gallery/gallery-6.jpg" width="1200" height="1600" loading="lazy" alt="Ścianka sylwestrowa z balonami">
+                <time class="event-date" datetime="2026-12-31"><span class="day">31</span><span class="month">gru</span></time>
+                <span class="event-badge">Bal</span>
+              </div>
+              <div class="event-body">
+                <h3>Sylwester 2026/2027</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar-event" aria-hidden="true"></i>czwartek, 31 grudnia 2026</li>
+                  <li><i class="bi bi-clock" aria-hidden="true"></i>od 20:00</li>
+                  <!-- DO WERYFIKACJI: cena -->
+                  <li><i class="bi bi-cash-coin" aria-hidden="true"></i>450 zł / para</li>
+                </ul>
+                <p>Kolacja serwowana, ciepłe dania o północy, szampan, muzyka do białego rana i ścianka do zdjęć. Rezerwacja potwierdzana po wpłacie zaliczki.</p>
+                <div class="event-actions">
+                  <a class="btn-accent btn-sm" href="tel:+48609526066"><i class="bi bi-telephone"></i> Zarezerwuj</a>
+                  <a class="btn-outline btn-sm" href="mailto:restauracja.zakatek32@interia.pl?subject=Sylwester%202026%2F2027%20-%20rezerwacja">Napisz do nas</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6" data-reveal>
+            <article class="event-card" data-date="2027-01-24">
+              <div class="event-img">
+                <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="">
+                <time class="event-date" datetime="2027-01-24"><span class="day">24</span><span class="month">sty</span></time>
+                <span class="event-badge">Rodzina</span>
+              </div>
+              <div class="event-body">
+                <h3>Dzień Babci i Dziadka</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar-event" aria-hidden="true"></i>niedziela, 24 stycznia 2027</li>
+                  <li><i class="bi bi-clock" aria-hidden="true"></i>12:00 - 18:00</li>
+                </ul>
+                <p>Niedzielny obiad w gronie rodziny - dla Babć i Dziadków domowe ciasto i kawa od nas. Polecamy wcześniejszą rezerwację stolika.</p>
+                <div class="event-actions">
+                  <a class="btn-accent btn-sm" href="tel:+48609526066"><i class="bi bi-telephone"></i> Zarezerwuj stolik</a>
+                  <a class="btn-outline btn-sm" href="mailto:restauracja.zakatek32@interia.pl?subject=Obiad%20-%20Dzie%C5%84%20Babci%20i%20Dziadka">Napisz do nas</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6" data-reveal data-reveal-delay="100">
+            <article class="event-card" data-date="2027-02-04">
+              <div class="event-img">
+                <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="">
+                <time class="event-date" datetime="2027-02-04"><span class="day">04</span><span class="month">lut</span></time>
+                <span class="event-badge">Na wynos</span>
+              </div>
+              <div class="event-body">
+                <h3>Tłusty Czwartek</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar-event" aria-hidden="true"></i>czwartek, 4 lutego 2027</li>
+                  <li><i class="bi bi-basket2" aria-hidden="true"></i>zamówienia do 2 lutego</li>
+                </ul>
+                <p>Domowe pączki z różą i faworki - na miejscu i na wynos. Większe zamówienia (np. dla firm) przyjmujemy z wyprzedzeniem.</p>
+                <div class="event-actions">
+                  <a class="btn-accent btn-sm" href="tel:+48609526066"><i class="bi bi-telephone"></i> Zamów</a>
+                  <a class="btn-outline btn-sm" href="mailto:restauracja.zakatek32@interia.pl?subject=Zam%C3%B3wienie%3A%20p%C4%85czki%20na%20T%C5%82usty%20Czwartek">Napisz do nas</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6" data-reveal data-reveal-delay="200">
+            <article class="event-card" data-date="2027-02-14">
+              <div class="event-img">
+                <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="">
+                <time class="event-date" datetime="2027-02-14"><span class="day">14</span><span class="month">lut</span></time>
+                <span class="event-badge">Dla par</span>
+              </div>
+              <div class="event-body">
+                <h3>Kolacja walentynkowa</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar-event" aria-hidden="true"></i>niedziela, 14 lutego 2027</li>
+                  <li><i class="bi bi-clock" aria-hidden="true"></i>od 17:00</li>
+                  <!-- DO WERYFIKACJI: cena -->
+                  <li><i class="bi bi-cash-coin" aria-hidden="true"></i>180 zł / para</li>
+                </ul>
+                <p>Trzydaniowe menu przy świecach i lampka wina na powitanie. Stoliki dla dwojga - prosimy o wcześniejszą rezerwację.</p>
+                <div class="event-actions">
+                  <a class="btn-accent btn-sm" href="tel:+48609526066"><i class="bi bi-telephone"></i> Zarezerwuj</a>
+                  <a class="btn-outline btn-sm" href="mailto:restauracja.zakatek32@interia.pl?subject=Walentynki%202027%20-%20rezerwacja%20stolika">Napisz do nas</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6" data-reveal>
+            <article class="event-card" data-date="2027-03-08">
+              <div class="event-img">
+                <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="">
+                <time class="event-date" datetime="2027-03-08"><span class="day">08</span><span class="month">mar</span></time>
+                <span class="event-badge">Promocja</span>
+              </div>
+              <div class="event-body">
+                <h3>Dzień Kobiet</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar-event" aria-hidden="true"></i>poniedziałek, 8 marca 2027</li>
+                  <li><i class="bi bi-clock" aria-hidden="true"></i>12:00 - 22:00</li>
+                </ul>
+                <p>Przez cały dzień każda Pani zamawiająca danie główne otrzymuje deser od nas. Idealna okazja na spotkanie z przyjaciółkami.</p>
+                <div class="event-actions">
+                  <a class="btn-accent btn-sm" href="tel:+48609526066"><i class="bi bi-telephone"></i> Zarezerwuj stolik</a>
+                  <a class="btn-outline btn-sm" href="mailto:restauracja.zakatek32@interia.pl?subject=Dzie%C5%84%20Kobiet%20-%20rezerwacja%20stolika">Napisz do nas</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-4 col-md-6" data-reveal data-reveal-delay="100">
+            <article class="event-card" data-date="2027-05-31">
+              <div class="event-img">
+                <img src="assets/img/gallery/gallery-3.jpg" width="1600" height="1200" loading="lazy" alt="Długi stół nakryty białym obrusem, przygotowany na przyjęcie">
+                <time class="event-date" datetime="2027-05"><span class="day">maj</span><span class="month">2027</span></time>
+                <span class="event-badge">Zapisy</span>
+              </div>
+              <div class="event-body">
+                <h3>Komunie 2027 - zapisy</h3>
+                <ul class="event-meta">
+                  <li><i class="bi bi-calendar-event" aria-hidden="true"></i>maj 2027 - wszystkie weekendy</li>
+                  <li><i class="bi bi-people" aria-hidden="true"></i>przyjęcia do 80 osób</li>
+                </ul>
+                <p>Przyjmujemy rezerwacje na przyjęcia komunijne w 2027 roku. Terminy majowe znikają najszybciej - zadzwoń i zarezerwuj datę wstępnie.</p>
+                <div class="event-actions">
+                  <a class="btn-accent btn-sm" href="tel:+48609526066"><i class="bi bi-telephone"></i> Zapytaj o termin</a>
+                  <a class="btn-outline btn-sm" href="oferta.html#przyjecia">Zobacz ofertę</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Wezwanie do działania ======= -->
+    <section class="cta-band">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <h2>Planujesz przyjęcie?</h2>
+            <p>Zadzwoń lub napisz - sprawdzimy wolne terminy i przygotujemy propozycję menu.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="cta-actions">
+              <a class="btn-light-pill" href="tel:+48609526066"><i class="bi bi-telephone"></i> 609 526 066</a>
+              <a class="btn-ghost-pill" href="kontakt.html"><i class="bi bi-envelope"></i> Kontakt</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======= Stopka (wspólna dla wszystkich podstron) ======= -->
+  <footer id="footer" class="footer dark-background">
+    <div class="container">
+      <div class="row gy-4">
+
+        <div class="col-lg-4 col-md-6 footer-brand">
+          <a href="index.html" class="sitename">Zakątek<span>.</span></a>
+          <p class="mt-3">Domowa kuchnia polska w przytulnej atmosferze. Organizujemy przyjęcia rodzinne, jubileusze i spotkania firmowe.</p>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4>Kontakt</h4>
+          <div class="footer-item"><i class="icon bi bi-geo-alt" aria-hidden="true"></i><p>Oświęcimska 175<br>32-660 Gorzów</p></div>
+          <div class="footer-item"><i class="icon bi bi-telephone" aria-hidden="true"></i><p><a href="tel:+48609526066">+48 609 526 066</a></p></div>
+          <div class="footer-item"><i class="icon bi bi-envelope" aria-hidden="true"></i><p><a href="mailto:restauracja.zakatek32@interia.pl">restauracja.zakatek32@interia.pl</a></p></div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h4>Godziny otwarcia</h4>
+          <p><strong>Poniedziałek - Niedziela</strong><br>12:00 - 22:00</p>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4>Na skróty</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Strona główna</a></li>
+            <li><a href="oferta.html">Oferta</a></li>
+            <li><a href="galeria.html">Galeria</a></li>
+            <li><a href="aktualnosci.html">Aktualności</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+            <li><a href="assets/img/menu.pdf" target="_blank" rel="noopener">Menu (PDF)</a></li>
+            <li><a href="assets/img/menuokol.pdf" target="_blank" rel="noopener">Menu okolicznościowe</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="copyright text-center">
+        <p>© <span id="current-year">2026</span> <strong class="px-1">Zakątek</strong> Wszystkie prawa zastrzeżone</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Przewiń do góry"><i class="bi bi-arrow-up-short"></i></button>
+
+</body>
+</html>

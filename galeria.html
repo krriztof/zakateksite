@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria | Restauracja Zakątek</title>
+  <meta name="description" content="Zdjęcia dań, sal i przyjęć w Restauracji Zakątek w Gorzowie.">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Favicon -->
+  <link href="assets/img/logo.png" rel="icon">
+  <link href="assets/img/logo.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Inter:wght@400;500;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+
+  <!-- CSS: siatka Bootstrap + ikony + wspólny arkusz strony -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- JS: wspólny skrypt strony -->
+  <script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <!-- ======= Nagłówek (wspólny dla wszystkich podstron) ======= -->
+  <header id="header" class="header sticky-top d-flex align-items-center">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0" aria-label="Zakątek - strona główna">
+        <span class="sitename">Zakątek</span><span>.</span>
+      </a>
+
+      <nav id="navmenu" class="navmenu" aria-label="Menu główne">
+        <ul id="navmenu-list">
+          <li><a href="index.html">Strona główna</a></li>
+          <li><a href="oferta.html">Oferta</a></li>
+          <li><a href="galeria.html" class="active" aria-current="page">Galeria</a></li>
+          <li><a href="aktualnosci.html">Aktualności</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+        <button type="button" class="mobile-nav-toggle d-xl-none" aria-label="Otwórz menu" aria-expanded="false" aria-controls="navmenu-list"><i class="bi bi-list"></i></button>
+      </nav>
+
+      <a class="btn-getstarted" href="tel:+48609526066"><i class="bi bi-telephone"></i><span>609 526 066</span></a>
+
+    </div>
+  </header>
+
+  <main id="main" class="main">
+
+    <!-- ======= Nagłówek podstrony ======= -->
+    <div class="page-title">
+      <div class="container">
+        <h1>Galeria</h1>
+        <p class="page-lead">Nasze dania, wnętrza i przyjęcia, które mieliśmy przyjemność przygotować.</p>
+        <nav class="breadcrumbs" aria-label="Okruszki">
+          <ol>
+            <li><a href="index.html">Strona główna</a></li>
+            <li aria-current="page">Galeria</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <section id="galeria" class="section">
+      <div class="container">
+
+        <!-- Filtry: wartość data-filter musi odpowiadać data-category zdjęć -->
+        <div class="gallery-filters" role="group" aria-label="Filtruj zdjęcia">
+          <button type="button" data-filter="all" aria-pressed="true">Wszystkie<span class="count"></span></button>
+          <button type="button" data-filter="dania" aria-pressed="false">Dania<span class="count"></span></button>
+          <button type="button" data-filter="sale" aria-pressed="false">Sale<span class="count"></span></button>
+          <button type="button" data-filter="przyjecia" aria-pressed="false">Przyjęcia<span class="count"></span></button>
+        </div>
+
+        <!--
+          JAK DODAĆ / PODMIENIĆ ZDJĘCIE:
+          1. Wgraj plik do assets/img/gallery/ (np. dania-03.jpg).
+          2. W wybranym elemencie <li> zmień ścieżkę w href (duże zdjęcie) i src (miniatura) - mogą być takie same,
+             wpisz width/height zdjęcia, opis w alt i podpis w data-caption.
+          3. Kategoria (data-category): dania | sale | przyjecia
+        -->
+        <ul class="gallery-grid list-unstyled mb-0">
+          <li class="gallery-item" data-category="dania">
+            <a href="assets/img/gallery/gallery-1.jpg" data-lightbox="galeria" data-caption="Desery z kruszonką i świeżymi borówkami">
+              <img src="assets/img/gallery/gallery-1.jpg" width="1200" height="1600" loading="lazy" alt="Dwa desery z kruszonką i borówkami na niebieskich talerzach">
+              <span class="gallery-tag">Dania</span>
+            </a>
+          </li>
+          <li class="gallery-item" data-category="dania">
+            <a href="assets/img/gallery/gallery-2.jpg" data-lightbox="galeria" data-caption="Rozgrzewająca herbata i cappuccino">
+              <img src="assets/img/gallery/gallery-2.jpg" width="1200" height="1600" loading="lazy" alt="Herbata z pomarańczą i goździkami oraz cappuccino z latte art">
+              <span class="gallery-tag">Dania</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="dania">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Rosół z domowym makaronem">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Rosół z domowym makaronem">
+              <span class="gallery-tag">Dania</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="dania">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Kotlet schabowy z ziemniakami i kapustą">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Kotlet schabowy z ziemniakami i kapustą">
+              <span class="gallery-tag">Dania</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="dania">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Pierogi ruskie ze skwarkami">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Pierogi ruskie ze skwarkami">
+              <span class="gallery-tag">Dania</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="dania">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Żurek w chlebie">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Żurek w chlebie">
+              <span class="gallery-tag">Dania</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="dania">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Placki ziemniaczane z gulaszem">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Placki ziemniaczane z gulaszem">
+              <span class="gallery-tag">Dania</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="dania">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Pstrąg pieczony z warzywami">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Pstrąg pieczony z warzywami">
+              <span class="gallery-tag">Dania</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="dania">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Sernik domowy">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Sernik domowy">
+              <span class="gallery-tag">Dania</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="dania">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Zestaw obiadowy dnia">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Zestaw obiadowy dnia">
+              <span class="gallery-tag">Dania</span>
+            </a>
+          </li>
+          <li class="gallery-item" data-category="sale">
+            <a href="assets/img/about-restaurant.jpg" data-lightbox="galeria" data-caption="Sala restauracyjna">
+              <img src="assets/img/about-restaurant.jpg" width="1600" height="1200" loading="lazy" alt="Wnętrze Restauracji Zakątek">
+              <span class="gallery-tag">Sale</span>
+            </a>
+          </li>
+          <li class="gallery-item" data-category="sale">
+            <a href="assets/img/gallery/gallery-3.jpg" data-lightbox="galeria" data-caption="Stół przygotowany na przyjęcie rodzinne">
+              <img src="assets/img/gallery/gallery-3.jpg" width="1600" height="1200" loading="lazy" alt="Długi stół nakryty białym obrusem, przygotowany na przyjęcie">
+              <span class="gallery-tag">Sale</span>
+            </a>
+          </li>
+          <li class="gallery-item" data-category="sale">
+            <a href="assets/img/about-events.jpg" data-lightbox="galeria" data-caption="Sala Główna w aranżacji bankietowej">
+              <img src="assets/img/about-events.jpg" width="1600" height="1200" loading="lazy" alt="Sala przygotowana na przyjęcie w Zakątku">
+              <span class="gallery-tag">Sale</span>
+            </a>
+          </li>
+          <li class="gallery-item" data-category="sale">
+            <a href="assets/img/gallery/gallery-5.jpg" data-lightbox="galeria" data-caption="Bar w świątecznej odsłonie">
+              <img src="assets/img/gallery/gallery-5.jpg" width="1600" height="1200" loading="lazy" alt="Stanowisko z kawą i herbatą przy barze w świątecznym wystroju">
+              <span class="gallery-tag">Sale</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="sale">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Sala Kominkowa">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Sala Kominkowa">
+              <span class="gallery-tag">Sale</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="sale">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Ogródek letni">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Ogródek letni">
+              <span class="gallery-tag">Sale</span>
+            </a>
+          </li>
+          <li class="gallery-item" data-category="przyjecia">
+            <a href="assets/img/gallery/gallery-4.jpg" data-lightbox="galeria" data-caption="Tort na 95. urodziny">
+              <img src="assets/img/gallery/gallery-4.jpg" width="1200" height="1600" loading="lazy" alt="Dwupiętrowy tort urodzinowy z czerwonymi różami i świeczkami 95">
+              <span class="gallery-tag">Przyjęcia</span>
+            </a>
+          </li>
+          <li class="gallery-item" data-category="przyjecia">
+            <a href="assets/img/gallery/gallery-6.jpg" data-lightbox="galeria" data-caption="Ścianka na balu sylwestrowym">
+              <img src="assets/img/gallery/gallery-6.jpg" width="1200" height="1600" loading="lazy" alt="Ścianka sylwestrowa z balonami i złotym napisem 2026">
+              <span class="gallery-tag">Przyjęcia</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="przyjecia">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Dekoracja stołu komunijnego">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Dekoracja stołu komunijnego">
+              <span class="gallery-tag">Przyjęcia</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="przyjecia">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Przyjęcie z okazji chrztu">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Przyjęcie z okazji chrztu">
+              <span class="gallery-tag">Przyjęcia</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="przyjecia">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Osiemnastka">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Osiemnastka">
+              <span class="gallery-tag">Przyjęcia</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="przyjecia">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Wigilia firmowa">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Wigilia firmowa">
+              <span class="gallery-tag">Przyjęcia</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="przyjecia">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Słodki stół">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Słodki stół">
+              <span class="gallery-tag">Przyjęcia</span>
+            </a>
+          </li>
+          <!-- placeholder: podmień na zdjęcie -->
+          <li class="gallery-item" data-category="przyjecia">
+            <a href="assets/img/placeholder.svg" data-lightbox="galeria" data-caption="Jubileusz 50-lecia ślubu">
+              <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="Zdjęcie wkrótce: Jubileusz 50-lecia ślubu">
+              <span class="gallery-tag">Przyjęcia</span>
+            </a>
+          </li>
+        </ul>
+        <p class="gallery-empty" hidden>Brak zdjęć w tej kategorii.</p>
+
+      </div>
+    </section>
+
+    <!-- ======= Wezwanie do działania ======= -->
+    <section class="cta-band">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-7">
+            <h2>Planujesz przyjęcie?</h2>
+            <p>Zadzwoń lub napisz - sprawdzimy wolne terminy i przygotujemy propozycję menu.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="cta-actions">
+              <a class="btn-light-pill" href="tel:+48609526066"><i class="bi bi-telephone"></i> 609 526 066</a>
+              <a class="btn-ghost-pill" href="kontakt.html"><i class="bi bi-envelope"></i> Kontakt</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======= Stopka (wspólna dla wszystkich podstron) ======= -->
+  <footer id="footer" class="footer dark-background">
+    <div class="container">
+      <div class="row gy-4">
+
+        <div class="col-lg-4 col-md-6 footer-brand">
+          <a href="index.html" class="sitename">Zakątek<span>.</span></a>
+          <p class="mt-3">Domowa kuchnia polska w przytulnej atmosferze. Organizujemy przyjęcia rodzinne, jubileusze i spotkania firmowe.</p>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4>Kontakt</h4>
+          <div class="footer-item"><i class="icon bi bi-geo-alt" aria-hidden="true"></i><p>Oświęcimska 175<br>32-660 Gorzów</p></div>
+          <div class="footer-item"><i class="icon bi bi-telephone" aria-hidden="true"></i><p><a href="tel:+48609526066">+48 609 526 066</a></p></div>
+          <div class="footer-item"><i class="icon bi bi-envelope" aria-hidden="true"></i><p><a href="mailto:restauracja.zakatek32@interia.pl">restauracja.zakatek32@interia.pl</a></p></div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h4>Godziny otwarcia</h4>
+          <p><strong>Poniedziałek - Niedziela</strong><br>12:00 - 22:00</p>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4>Na skróty</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Strona główna</a></li>
+            <li><a href="oferta.html">Oferta</a></li>
+            <li><a href="galeria.html">Galeria</a></li>
+            <li><a href="aktualnosci.html">Aktualności</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+            <li><a href="assets/img/menu.pdf" target="_blank" rel="noopener">Menu (PDF)</a></li>
+            <li><a href="assets/img/menuokol.pdf" target="_blank" rel="noopener">Menu okolicznościowe</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="copyright text-center">
+        <p>© <span id="current-year">2026</span> <strong class="px-1">Zakątek</strong> Wszystkie prawa zastrzeżone</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Przewiń do góry"><i class="bi bi-arrow-up-short"></i></button>
+
+</body>
+</html>
