@@ -1,8 +1,11 @@
 {
   "name": "zakatek-strona",
   "private": true,
-  "description": "Strona Restauracji Zakątek - generator statycznych stron bez zależności",
+  "description": "Strona Restauracji Zakątek - generator statycznych stron (sharp tylko do miniatur zdjęć)",
   "scripts": {
     "build": "node build.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }

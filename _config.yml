@@ -5,3 +5,6 @@ exclude:
   - build.js
   - package.json
   - assets/img/wydarzenia/README.txt
+  - package-lock.json
+  - node_modules
+  - assets/img/miniatury/miniatury.json

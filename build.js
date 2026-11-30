@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Restauracja Zakątek - generator stron (czysty Node.js, bez zależności).
+ * Restauracja Zakątek - generator stron (czysty Node.js; paczka "sharp" tylko do miniatur zdjęć).
  *
  * Składa gotowe pliki *.html w katalogu głównym z części w folderze _src/:
  *
@@ -29,6 +29,11 @@
  *   tytul, opis              - <title> i meta description
  *   naglowek, wstep, okruszek - tytuł podstrony, opis pod nim i nazwa w okruszkach
  *
+ * Build tworzy też:
+ *   assets/img/miniatury/   miniatury WebP zdjęć z assets/img/galeria i /wydarzenia (+ srcset w <img>);
+ *                           bez zainstalowanego "sharp" krok jest pomijany z ostrzeżeniem
+ *   assets/css/vendor.css   tylko te reguły Bootstrap / Bootstrap Icons, których strona używa
+ *
  * Na koniec build sprawdza, czy wszystkie lokalne linki i pliki (zdjęcia, PDF-y, kotwice #)
  * istnieją. Strony są zapisywane dopiero, gdy nie ma żadnego błędu.
  */
@@ -36,11 +41,26 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = __dirname;
 const SRC = path.join(ROOT, '_src');
 const IMG = 'assets/img/'; // ścieżki zdjęć w plikach JSON podaje się względem tego folderu
 const PLACEHOLDER = { src: 'assets/img/placeholder.svg', width: 1200, height: 1200 };
+
+// Miniatury: mniejsze kopie zdjęć (WebP) do kafelków i kart; pełne zdjęcie tylko w powiększeniu
+// i na ekranach, które go potrzebują. Tworzy je paczka "sharp" (npm install) - bez niej strona
+// po prostu używa pełnych zdjęć.
+const THUMB_DIR = 'assets/img/miniatury/';
+const THUMB_SOURCES = ['galeria', 'wydarzenia']; // foldery w assets/img, z których powstają miniatury
+const THUMB_WIDTH = 800;
+const THUMB_QUALITY = 75;
+// Atrybut sizes: ile miejsca zajmuje zdjęcie na ekranie - przeglądarka wybiera według tego plik
+const SIZES = {
+  kafelek: '(max-width: 575px) 50vw, 340px',                                 // galeria, zajawka galerii
+  karta: '(max-width: 575px) 100vw, (max-width: 767px) 540px, 420px',      // karty wydarzeń
+  domyslne: '(max-width: 991px) 100vw, 640px',                              // pozostałe zdjęcia w treści
+};
 
 /* ==========================================================================
    Narzędzia
@@ -202,7 +222,7 @@ function renderEvents(data, site) {
         `<div class="event-col col-lg-4 col-md-6" data-reveal${delay}>`,
         `  <article class="event-card" data-date="${dates.endDate}">`,
         '    <div class="event-img">',
-        `      <img src="${esc(img.src)}" width="${img.width}" height="${img.height}" loading="lazy" alt="${esc(img.alt)}">`,
+        `      ${imgTag(img, SIZES.karta)}`,
         `      <time class="event-date" datetime="${dates.datetime}"><span class="day">${dates.badge[0]}</span><span class="month">${dates.badge[1]}</span></time>`,
         ev.etykieta ? `      <span class="event-badge">${esc(ev.etykieta)}</span>` : null,
         '    </div>',
@@ -240,14 +260,17 @@ function galleryImages(data) {
   });
 }
 
-const imgTag = (img) =>
-  `<img src="${esc(img.src)}" width="${img.width}" height="${img.height}" loading="lazy" alt="${esc(img.alt)}">`;
+/** Znacznik <img>; "sizes" tylko dla prawdziwych zdjęć (grafika zastępcza nie ma miniatur). */
+const imgTag = (img, sizes) => {
+  const sizesAttr = sizes && img.src !== PLACEHOLDER.src ? ` sizes="${sizes}"` : '';
+  return `<img src="${esc(img.src)}" width="${img.width}" height="${img.height}" loading="lazy"${sizesAttr} alt="${esc(img.alt)}">`;
+};
 
 function renderGallery(data) {
   return galleryImages(data).map((z) => [
     `<li class="gallery-item" data-category="${z.kategoria}">`,
     `  <a href="${esc(z.img.src)}" data-lightbox="galeria" data-caption="${esc(z.podpis)}">`,
-    `    ${imgTag(z.img)}`,
+    `    ${imgTag(z.img, SIZES.kafelek)}`,
     `    <span class="gallery-tag">${esc(z.etykieta)}</span>`,
     '  </a>',
     '</li>',
@@ -258,7 +281,7 @@ function renderGalleryHome(data) {
   return galleryImages(data)
     .filter((z) => z.naGlownej)
     .sort((a, b) => a.naGlownej - b.naGlownej)
-    .map((z) => `<li class="gallery-item"><a href="${esc(z.img.src)}" data-lightbox="home">${imgTag(z.img)}</a></li>`)
+    .map((z) => `<li class="gallery-item"><a href="${esc(z.img.src)}" data-lightbox="home">${imgTag(z.img, SIZES.kafelek)}</a></li>`)
     .join('\n');
 }
 
@@ -535,9 +558,108 @@ function buildVendorCss(output) {
 }
 
 /* ==========================================================================
+   Miniatury zdjęć (WebP) + srcset
+   Spis miniatur: assets/img/miniatury/miniatury.json (skrót pliku źródłowego -> miniatura).
+   Miniatura powstaje ponownie tylko, gdy zmieni się zdjęcie albo ustawienia (szerokość/jakość).
+   ========================================================================== */
+function listThumbSources() {
+  const found = [];
+  const walk = (rel) => {
+    const dir = path.join(ROOT, IMG, rel);
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const child = `${rel}/${entry.name}`;
+      if (entry.isDirectory()) walk(child);
+      else if (/\.(jpe?g|png)$/i.test(entry.name)) found.push(child);
+    }
+  };
+  THUMB_SOURCES.forEach(walk);
+  return found.sort();
+}
+
+function listFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? listFiles(path.join(dir, e.name)) : [path.join(dir, e.name)]);
+}
+
+async function ensureThumbnails() {
+  const thumbRoot = path.join(ROOT, THUMB_DIR);
+  const manifestFile = path.join(thumbRoot, 'miniatury.json');
+  const previous = fs.existsSync(manifestFile) ? JSON.parse(read(manifestFile)) : {};
+  const settings = `${THUMB_WIDTH}px/q${THUMB_QUALITY}`;
+  const manifest = {};
+  const missing = [];
+  let created = 0;
+
+  let sharp = null;
+  try {
+    sharp = require('sharp');
+  } catch {
+    /* paczka nie jest zainstalowana - miniatury zostaną pominięte */
+  }
+
+  for (const rel of listThumbSources()) {
+    const source = path.join(ROOT, IMG, rel);
+    const hash = crypto.createHash('sha1').update(fs.readFileSync(source)).digest('hex');
+    const plik = rel.replace(/\.[^.]+$/, '.webp');
+    const target = path.join(thumbRoot, plik);
+    const prev = previous[rel];
+
+    if (prev && prev.hash === hash && prev.ustawienia === settings && fs.existsSync(target)) {
+      manifest[rel] = prev;
+      continue;
+    }
+    if (!sharp) {
+      missing.push(rel);
+      continue;
+    }
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    const info = await sharp(source)
+      .rotate() // obrót według EXIF (zdjęcia z telefonu)
+      .resize({ width: THUMB_WIDTH, withoutEnlargement: true })
+      .webp({ quality: THUMB_QUALITY })
+      .toFile(target);
+    manifest[rel] = { hash, ustawienia: settings, plik, width: info.width, height: info.height };
+    created++;
+  }
+
+  // Usuń miniatury zdjęć, których już nie ma (albo które się zmieniły, a nie powstały na nowo)
+  const keep = new Set(Object.values(manifest).map((t) => path.join(thumbRoot, t.plik)));
+  let removed = 0;
+  for (const file of listFiles(thumbRoot)) {
+    if (file.endsWith('.webp') && !keep.has(file)) { fs.unlinkSync(file); removed++; }
+  }
+
+  const json = JSON.stringify(manifest, null, 2) + '\n';
+  const hasThumbs = Object.keys(manifest).length > 0;
+  if (!hasThumbs && fs.existsSync(manifestFile)) fs.unlinkSync(manifestFile);
+  else if (hasThumbs && (!fs.existsSync(manifestFile) || read(manifestFile) !== json)) {
+    fs.mkdirSync(thumbRoot, { recursive: true });
+    fs.writeFileSync(manifestFile, json, 'utf8');
+  }
+  return { manifest, created, removed, missing };
+}
+
+/** Zdjęcia z assets/img/galeria|wydarzenia dostają miniaturę jako src i srcset z pełnym plikiem. */
+function addResponsiveImages(html, thumbs) {
+  return html.replace(/<img\b([^>]*)>/g, (all, attrs) => {
+    const src = attrs.match(/\ssrc="assets\/img\/([^"]+)"/); // kolejność atrybutów dowolna
+    const thumb = src && thumbs[src[1]];
+    if (!thumb || /\ssrcset=/.test(attrs)) return all;
+    const rel = src[1];
+    const thumbSrc = THUMB_DIR + thumb.plik;
+    const { width } = imageSize(IMG + rel, 'miniatury');
+    if (thumb.width >= width) return `<img${attrs.replace(src[0], ` src="${thumbSrc}"`)}>`; // zdjęcie i tak małe
+    const sizes = /\ssizes="/.test(attrs) ? '' : ` sizes="${SIZES.domyslne}"`;
+    return `<img${attrs.replace(src[0], ` src="${thumbSrc}" srcset="${thumbSrc} ${thumb.width}w, ${IMG}${rel} ${width}w"${sizes}`)}>`;
+  });
+}
+
+/* ==========================================================================
    Budowanie
    ========================================================================== */
-function build() {
+async function build() {
   const site = loadSite();
   const data = { galeria: readJson('data/galeria.json'), wydarzenia: readJson('data/wydarzenia.json') };
   const layout = read(path.join(SRC, 'layout.html'));
@@ -546,12 +668,14 @@ function build() {
   const memo = new Map();
   const cache = (key, fn) => (memo.has(key) ? memo.get(key) : memo.set(key, fn()).get(key));
 
+  const thumbs = await ensureThumbnails();
+
   // Najpierw składamy wszystkie strony, zapisujemy dopiero gdy żadna nie zgłosiła błędu
   const output = files.map((plik) => {
     const { meta, body } = parsePage(read(path.join(pagesDir, plik)), plik);
     const ctx = { site, data, cache, page: { ...meta, plik }, plik };
     ctx.tresc = render(expandFaqItems(body, plik), ctx);
-    const html = render(layout, ctx);
+    const html = addResponsiveImages(render(layout, ctx), thumbs.manifest);
     if (/\{\{|\}\}/.test(html)) fail(`${plik}: w wyniku zostały nierozwinięte znaczniki {{ }}`);
     return [plik, html];
   });
@@ -566,12 +690,22 @@ function build() {
   fs.writeFileSync(path.join(ROOT, VENDOR_OUT), vendor.css, 'utf8');
   const kb = (n) => `${Math.round(n / 1024)} KB`;
   console.log(`  zbudowano ${VENDOR_OUT} (${kb(Buffer.byteLength(vendor.css))} zamiast ${kb(vendor.before)})`);
+  const thumbCount = Object.keys(thumbs.manifest).length;
+  console.log(`  miniatury: ${thumbCount} (nowe: ${thumbs.created}, usunięte: ${thumbs.removed})`);
   console.log(`Gotowe: ${output.length} stron, ${data.galeria.zdjecia.length} pozycji w galerii, ${data.wydarzenia.wydarzenia.length} wydarzeń.`);
+
+  if (thumbs.missing.length) {
+    const pkg = JSON.parse(read(path.join(ROOT, 'package.json')));
+    const install = pkg.devDependencies && pkg.devDependencies.sharp ? 'npm install' : 'npm install --save-dev sharp';
+    console.warn(
+      `\nUWAGA: brak miniatur dla ${thumbs.missing.length} zdjęć - strona użyje dla nich pełnych plików:\n` +
+      thumbs.missing.map((f) => `  - ${IMG}${f}`).join('\n') +
+      `\nAby je utworzyć, zainstaluj raz paczkę do obróbki zdjęć: ${install} - i uruchom build ponownie.`
+    );
+  }
 }
 
-try {
-  build();
-} catch (err) {
+build().catch((err) => {
   console.error(`BŁĄD: ${err.message}`);
   process.exit(1);
-}
+});

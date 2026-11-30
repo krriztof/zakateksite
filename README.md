@@ -9,7 +9,10 @@ Nie edytuj ich ręcznie – zmiana zniknie przy następnym buildzie.
 ## Szybki start
 
 ```bash
-# po każdej zmianie w _src/
+# jednorazowo na nowym komputerze (instaluje "sharp" do tworzenia miniatur zdjęć)
+npm install
+
+# po każdej zmianie w _src/ albo w zdjęciach
 npm run build          # albo: node build.js
 
 # podgląd lokalny (opcjonalnie) – http://localhost:8000
@@ -18,9 +21,20 @@ python -m http.server 8000
 
 Potem `git commit` i `git push` – GitHub Pages zaktualizuje stronę w 1–2 minuty.
 
-Wymagany jest tylko Node.js (bez instalowania paczek, `npm install` nie jest potrzebne).
+Wymagany jest Node.js. Paczka `sharp` (z `npm install`) służy tylko do tworzenia miniatur –
+bez niej build też zadziała, ale nowe zdjęcia trafią na stronę w pełnym rozmiarze
+(build wypisze wtedy ostrzeżenie). Na stronę ani na GitHub Pages nie trafia żadna paczka.
+
 Jeśli w danych jest błąd (zła data, brakujące zdjęcie, zepsuty link), build zatrzyma się
 z opisem problemu i nie nadpisze żadnej strony.
+
+Build sam tworzy też dwa rodzaje plików pomocniczych (commituj je razem ze stronami):
+
+- `assets/img/miniatury/` – lekkie kopie zdjęć (WebP, szer. 800 px) do kafelków i kart;
+  pełne zdjęcie przeglądarka pobiera tylko w powiększeniu i na ekranach, które go potrzebują.
+  Miniatura powstaje ponownie tylko, gdy zmienisz zdjęcie,
+- `assets/css/vendor.css` – tylko te reguły Bootstrapa i ikon, których strona używa
+  (ok. 14 KB zamiast 323 KB).
 
 ## Co gdzie edytować
 
@@ -45,7 +59,7 @@ z opisem problemu i nie nadpisze żadnej strony.
    - `opis` – co widać na zdjęciu (dla osób niewidomych i Google),
    - `podpis` – krótki tytuł widoczny w powiększeniu,
    - `"naGlownej": 1` … `4` – zdjęcie trafi do zajawki galerii na stronie głównej.
-3. `npm run build`. Wymiary zdjęcia build odczyta sam.
+3. `npm run build`. Wymiary zdjęcia build odczyta sam i utworzy miniaturę.
 
 ## Jak dodać wydarzenie
 
@@ -96,13 +110,15 @@ _src/                      źródła stron (folder nie jest publikowany – zacz
   pages/                   treść podstron
 assets/
   css/main.css             jeden arkusz stylów (spis treści na początku pliku)
+  css/vendor.css           używane reguły Bootstrap + ikon (generowany)
   js/main.js               jeden skrypt: menu, galeria, lightbox, FAQ, wydarzenia
-  img/galeria/<kategoria>/ zdjęcia galerii
+  img/galeria/<kategoria>/ zdjęcia galerii (pełny rozmiar)
   img/wydarzenia/          grafiki wydarzeń
+  img/miniatury/           miniatury WebP (generowane)
   img/placeholder.svg      grafika „Zdjęcie wkrótce”
   pdf/                     menu w PDF
-  vendor/                  siatka Bootstrap (tylko CSS) i ikony Bootstrap Icons
-build.js                   generator stron (Node.js, bez zależności)
+  vendor/                  pełne źródła Bootstrap CSS i Bootstrap Icons (z nich powstaje vendor.css)
+build.js                   generator stron (Node.js; sharp tylko do miniatur)
 *.html                     strony wygenerowane – nie edytować ręcznie
 ```
 

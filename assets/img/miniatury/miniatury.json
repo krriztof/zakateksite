@@ -1,0 +1,58 @@
+{
+  "galeria/dania/desery-z-kruszonka.jpg": {
+    "hash": "267ffb49be00cc3d677a001362c510e7c3c348f9",
+    "ustawienia": "800px/q75",
+    "plik": "galeria/dania/desery-z-kruszonka.webp",
+    "width": 800,
+    "height": 1067
+  },
+  "galeria/dania/herbata-i-cappuccino.jpg": {
+    "hash": "df84b006c183ee1d1286c4f0ae950d03ffe1f76b",
+    "ustawienia": "800px/q75",
+    "plik": "galeria/dania/herbata-i-cappuccino.webp",
+    "width": 800,
+    "height": 1067
+  },
+  "galeria/przyjecia/scianka-sylwestrowa.jpg": {
+    "hash": "c8dbe5fcdd7722d4bfb0952d9a5ae597d7adbf96",
+    "ustawienia": "800px/q75",
+    "plik": "galeria/przyjecia/scianka-sylwestrowa.webp",
+    "width": 800,
+    "height": 1067
+  },
+  "galeria/przyjecia/tort-na-95-urodziny.jpg": {
+    "hash": "dd7896e876537e4b204b12b63ed6c68f3c86b167",
+    "ustawienia": "800px/q75",
+    "plik": "galeria/przyjecia/tort-na-95-urodziny.webp",
+    "width": 800,
+    "height": 1067
+  },
+  "galeria/sale/bar-swiateczny.jpg": {
+    "hash": "3e5687c1091fd9908f7b103d8d434d6bb8043b16",
+    "ustawienia": "800px/q75",
+    "plik": "galeria/sale/bar-swiateczny.webp",
+    "width": 800,
+    "height": 600
+  },
+  "galeria/sale/sala-glowna-bankiet.jpg": {
+    "hash": "3ce24a3ae4b85b13256b7331db720d660bcbae50",
+    "ustawienia": "800px/q75",
+    "plik": "galeria/sale/sala-glowna-bankiet.webp",
+    "width": 800,
+    "height": 600
+  },
+  "galeria/sale/sala-restauracyjna.jpg": {
+    "hash": "af68bd776ad6e502c8247a2cca4968f3a1b662c4",
+    "ustawienia": "800px/q75",
+    "plik": "galeria/sale/sala-restauracyjna.webp",
+    "width": 800,
+    "height": 600
+  },
+  "galeria/sale/stol-na-przyjecie.jpg": {
+    "hash": "16146fb6ebeb9fa3405d8a166ca3a35fe52cd753",
+    "ustawienia": "800px/q75",
+    "plik": "galeria/sale/stol-na-przyjecie.webp",
+    "width": 800,
+    "height": 600
+  }
+}
