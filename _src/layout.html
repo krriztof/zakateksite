@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- PLIK GENEROWANY przez build.js z _src/pages/{{plik}} - nie edytuj go ręcznie, zmiany wprowadzaj w _src/ -->
+<html lang="pl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{tytul}}</title>
+  <meta name="description" content="{{opis}}">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Favicon -->
+  <link href="assets/img/logo.png" rel="icon">
+  <link href="assets/img/logo.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Inter:wght@400;500;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+
+  <!-- CSS: siatka Bootstrap + ikony + wspólny arkusz strony -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- JS: wspólny skrypt strony -->
+  <script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+{{> header}}
+
+  <main id="main" class="main">
+{{tresc}}
+  </main>
+
+{{> footer}}
+
+  <button type="button" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Przewiń do góry"><i class="bi bi-arrow-up-short"></i></button>
+
+</body>
+</html>

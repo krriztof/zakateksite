@@ -1,0 +1,38 @@
+  <!-- ======= Stopka (wspólna dla wszystkich podstron) ======= -->
+  <footer id="footer" class="footer dark-background">
+    <div class="container">
+      <div class="row gy-4">
+
+        <div class="col-lg-4 col-md-6 footer-brand">
+          <a href="index.html" class="sitename">{{nazwa}}<span>.</span></a>
+          <p class="mt-3">Domowa kuchnia polska w przytulnej atmosferze. Organizujemy przyjęcia rodzinne, jubileusze i spotkania firmowe.</p>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4>Kontakt</h4>
+          <div class="footer-item"><i class="icon bi bi-geo-alt" aria-hidden="true"></i><p>{{ulica}}<br>{{kodMiasto}}</p></div>
+          <div class="footer-item"><i class="icon bi bi-telephone" aria-hidden="true"></i><p><a href="{{telefonLink}}">{{telefon}}</a></p></div>
+          <div class="footer-item"><i class="icon bi bi-envelope" aria-hidden="true"></i><p><a href="mailto:{{email}}">{{email}}</a></p></div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h4>Godziny otwarcia</h4>
+          <p><strong>{{dniOtwarcia}}</strong><br>{{godziny}}</p>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h4>Na skróty</h4>
+          <ul class="footer-links">
+            {{nawigacjaStopka}}
+            <li><a href="{{menuPdf}}" target="_blank" rel="noopener">Menu (PDF)</a></li>
+            <li><a href="{{menuOkolicznosciowePdf}}" target="_blank" rel="noopener">Menu okolicznościowe</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="copyright text-center">
+        <p>© <span id="current-year">2026</span> <strong class="px-1">{{nazwa}}</strong> Wszystkie prawa zastrzeżone</p>
+      </div>
+    </div>
+  </footer>

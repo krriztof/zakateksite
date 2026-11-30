@@ -1,0 +1,19 @@
+{
+  "nazwa": "Zakątek",
+  "telefon": "+48 609 526 066",
+  "email": "restauracja.zakatek32@interia.pl",
+  "ulica": "Oświęcimska 175",
+  "kodMiasto": "32-660 Gorzów",
+  "dniOtwarcia": "Poniedziałek - Niedziela",
+  "godziny": "12:00 - 22:00",
+  "menuPdf": "assets/img/menu.pdf",
+  "menuOkolicznosciowePdf": "assets/img/menuokol.pdf",
+  "nawigacja": [
+    { "plik": "index.html", "nazwa": "Strona główna" },
+    { "plik": "oferta.html", "nazwa": "Oferta" },
+    { "plik": "galeria.html", "nazwa": "Galeria" },
+    { "plik": "aktualnosci.html", "nazwa": "Aktualności" },
+    { "plik": "faq.html", "nazwa": "FAQ" },
+    { "plik": "kontakt.html", "nazwa": "Kontakt" }
+  ]
+}

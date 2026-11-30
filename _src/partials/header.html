@@ -1,0 +1,19 @@
+  <!-- ======= Nagłówek (wspólny dla wszystkich podstron) ======= -->
+  <header id="header" class="header sticky-top d-flex align-items-center">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0" aria-label="{{nazwa}} - strona główna">
+        <span class="sitename">{{nazwa}}</span><span>.</span>
+      </a>
+
+      <nav id="navmenu" class="navmenu" aria-label="Menu główne">
+        <ul id="navmenu-list">
+          {{nawigacjaNaglowek}}
+        </ul>
+        <button type="button" class="mobile-nav-toggle d-xl-none" aria-label="Otwórz menu" aria-expanded="false" aria-controls="navmenu-list"><i class="bi bi-list"></i></button>
+      </nav>
+
+      <a class="btn-getstarted" href="{{telefonLink}}"><i class="bi bi-telephone"></i><span>{{telefonKrotki}}</span></a>
+
+    </div>
+  </header>

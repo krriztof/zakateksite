@@ -1,0 +1,30 @@
+---
+tytul: Aktualności i wydarzenia | Restauracja Zakątek
+opis: Nadchodzące wydarzenia w Restauracji Zakątek: wieczory tematyczne, święta, bal sylwestrowy i sezonowe propozycje.
+naglowek: Aktualności
+wstep: Nadchodzące wydarzenia, wieczory tematyczne i sezonowe propozycje Zakątka.
+okruszek: Aktualności
+---
+
+{{> page-title}}
+
+    <section id="wydarzenia" class="section light-background">
+      <div class="container section-title" data-reveal>
+        <h2>Kalendarz</h2>
+        <p><span>Nadchodzące</span> <span class="description-title">wydarzenia</span></p>
+        <p class="lead-text">Na większość wydarzeń obowiązują zapisy - zadzwoń lub napisz, a zarezerwujemy dla Ciebie miejsce.</p>
+      </div>
+
+      <!--
+        Wydarzenia edytujesz w jednym miejscu: _src/partials/wydarzenia.html
+        (trafiają stamtąd i tutaj, i na stronę główną).
+      -->
+      <div class="container">
+        <div class="row gy-4">
+{{> wydarzenia}}
+        </div>
+      </div>
+    </section>
+
+{{> cta}}
+

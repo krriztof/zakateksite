@@ -1,0 +1,8 @@
+{
+  "name": "zakatek-strona",
+  "private": true,
+  "description": "Strona Restauracji Zakątek - generator statycznych stron bez zależności",
+  "scripts": {
+    "build": "node build.js"
+  }
+}
