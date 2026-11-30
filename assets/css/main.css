@@ -918,6 +918,27 @@ section,
   margin-bottom: 20px;
 }
 
+.about .btn-menu {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+  font-size: 15px;
+  letter-spacing: 1px;
+  display: inline-block;
+  padding: 10px 28px 12px 28px;
+  border-radius: 50px;
+  transition: 0.5s;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+}
+
+.about .btn-menu:hover {
+  color: var(--contrast-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 15%);
+}
+
+.about .btn-menu i {
+  margin-right: 6px;
+}
+
 .about .book-a-table {
   text-align: center;
   border: 4px solid color-mix(in srgb, var(--default-color), transparent 30%);
