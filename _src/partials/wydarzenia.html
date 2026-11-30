@@ -1,15 +1,16 @@
 <!--
-  WYDARZENIA - wspólne dla aktualnosci.html i strony głównej (index.html pokazuje pierwsze 4,
-  a skrypt wybiera z nich 3 najbliższe nadchodzące). Każde wydarzenie zaczyna się od linii @item.
+  WYDARZENIA - wspólne dla aktualnosci.html i strony głównej (na stronie głównej skrypt
+  pokazuje 3 najbliższe nadchodzące). Każde wydarzenie zaczyna się od linii @item.
 
   Jak dodać wydarzenie: skopiuj blok od linii "@item" do następnej takiej linii i zmień:
   - data-date="RRRR-MM-DD" - dzień zakończenia; po tej dacie karta dostaje oznaczenie "Zakończone"
     i przesuwa się na koniec listy,
   - obrazek, dzień/miesiąc w <time>, tytuł, opis i linki w przyciskach.
-  Wydarzenia układaj chronologicznie - strona główna bierze pierwsze z listy.
+  Wydarzenia układaj chronologicznie. Klasa "event-col" na kolumnie jest potrzebna skryptowi.
+  Stare wydarzenia możesz po prostu usunąć z tego pliku.
 -->
 <!-- @item -->
-          <div class="col-lg-4 col-md-6" data-reveal>
+          <div class="event-col col-lg-4 col-md-6" data-reveal>
             <article class="event-card" data-date="2026-12-06">
               <div class="event-img">
                 <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="">
@@ -31,7 +32,7 @@
             </article>
           </div>
 <!-- @item -->
-          <div class="col-lg-4 col-md-6" data-reveal data-reveal-delay="100">
+          <div class="event-col col-lg-4 col-md-6" data-reveal data-reveal-delay="100">
             <article class="event-card" data-date="2026-12-23">
               <div class="event-img">
                 <img src="assets/img/gallery/gallery-5.jpg" width="1600" height="1200" loading="lazy" alt="Świątecznie udekorowany bar z kawą i herbatą">
@@ -53,7 +54,7 @@
             </article>
           </div>
 <!-- @item -->
-          <div class="col-lg-4 col-md-6" data-reveal data-reveal-delay="200">
+          <div class="event-col col-lg-4 col-md-6" data-reveal data-reveal-delay="200">
             <article class="event-card" data-date="2026-12-31">
               <div class="event-img">
                 <img src="assets/img/gallery/gallery-6.jpg" width="1200" height="1600" loading="lazy" alt="Ścianka sylwestrowa z balonami">
@@ -77,7 +78,7 @@
             </article>
           </div>
 <!-- @item -->
-          <div class="col-lg-4 col-md-6" data-reveal>
+          <div class="event-col col-lg-4 col-md-6" data-reveal>
             <article class="event-card" data-date="2027-01-24">
               <div class="event-img">
                 <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="">
@@ -99,7 +100,7 @@
             </article>
           </div>
 <!-- @item -->
-          <div class="col-lg-4 col-md-6" data-reveal data-reveal-delay="100">
+          <div class="event-col col-lg-4 col-md-6" data-reveal data-reveal-delay="100">
             <article class="event-card" data-date="2027-02-04">
               <div class="event-img">
                 <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="">
@@ -121,7 +122,7 @@
             </article>
           </div>
 <!-- @item -->
-          <div class="col-lg-4 col-md-6" data-reveal data-reveal-delay="200">
+          <div class="event-col col-lg-4 col-md-6" data-reveal data-reveal-delay="200">
             <article class="event-card" data-date="2027-02-14">
               <div class="event-img">
                 <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="">
@@ -145,7 +146,7 @@
             </article>
           </div>
 <!-- @item -->
-          <div class="col-lg-4 col-md-6" data-reveal>
+          <div class="event-col col-lg-4 col-md-6" data-reveal>
             <article class="event-card" data-date="2027-03-08">
               <div class="event-img">
                 <img src="assets/img/placeholder.svg" width="1200" height="1200" loading="lazy" alt="">
@@ -167,7 +168,7 @@
             </article>
           </div>
 <!-- @item -->
-          <div class="col-lg-4 col-md-6" data-reveal data-reveal-delay="100">
+          <div class="event-col col-lg-4 col-md-6" data-reveal data-reveal-delay="100">
             <article class="event-card" data-date="2027-05-31">
               <div class="event-img">
                 <img src="assets/img/gallery/gallery-3.jpg" width="1600" height="1200" loading="lazy" alt="Długi stół nakryty białym obrusem, przygotowany na przyjęcie">
