@@ -387,7 +387,8 @@ function render(text, ctx, stack = []) {
    Kontrola linków: każdy lokalny href/src musi wskazywać istniejący plik,
    a kotwica #id - istniejący element na stronie docelowej.
    ========================================================================== */
-function checkLinks(output, data) {
+function checkLinks(output, data, generatedFiles = []) {
+  const generated = new Set(generatedFiles);
   const ids = new Map(output.map(([plik, html]) => [plik, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));
   const galleryFilters = new Set(Object.keys(data.galeria.kategorie));
   const errors = [];
@@ -397,7 +398,7 @@ function checkLinks(output, data) {
       if (/^(?:[a-z]+:|\/\/)/i.test(url)) continue; // http:, mailto:, tel:, data:
       const [rawPath, hash] = url.replace(/&amp;/g, '&').split('#');
       const target = (rawPath.split('?')[0] || plik);
-      if (!ids.has(target) && !fs.existsSync(path.join(ROOT, decodeURI(target)))) {
+      if (!ids.has(target) && !generated.has(target) && !fs.existsSync(path.join(ROOT, decodeURI(target)))) {
         errors.push(`${plik}: link do nieistniejącego pliku "${url}"`);
         continue;
       }
@@ -407,6 +408,130 @@ function checkLinks(output, data) {
     }
   }
   if (errors.length) fail(`Znaleziono błędne linki:\n  - ${errors.join('\n  - ')}`);
+}
+
+/* ==========================================================================
+   CSS bibliotek: z pełnego Bootstrapa i Bootstrap Icons zostawiamy tylko reguły
+   dla klas faktycznie użytych na stronach i w main.js -> assets/css/vendor.css
+   (zamiast ~330 KB). Nowa klasa Bootstrapa w HTML = po prostu kolejny build.
+   ========================================================================== */
+const VENDOR_SOURCES = [
+  { file: 'assets/vendor/bootstrap/css/bootstrap.min.css' },
+  {
+    file: 'assets/vendor/bootstrap-icons/bootstrap-icons.css',
+    // ścieżki do fontów względem nowego położenia pliku (assets/css/)
+    fix: (css) => css.replace(/url\("\.\/fonts\//g, 'url("../vendor/bootstrap-icons/fonts/'),
+  },
+];
+const VENDOR_OUT = 'assets/css/vendor.css';
+
+/** Dzieli tekst po separatorze, pomijając wnętrza nawiasów i cudzysłowów. */
+function splitTopLevel(text, separator) {
+  const parts = [];
+  let depth = 0;
+  let quote = null;
+  let start = 0;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quote) { if (ch === '\\') i++; else if (ch === quote) quote = null; continue; }
+    if (ch === '"' || ch === "'") quote = ch;
+    else if (ch === '(' || ch === '[') depth++;
+    else if (ch === ')' || ch === ']') depth--;
+    else if (ch === separator && depth === 0) { parts.push(text.slice(start, i)); start = i + 1; }
+  }
+  parts.push(text.slice(start));
+  return parts;
+}
+
+/** Prosty parser CSS: zwraca listę komentarzy /*! *\/, reguł i bloków @media/@supports. */
+function parseCss(css) {
+  const nodes = [];
+  let i = 0;
+  while (i < css.length) {
+    if (/\s/.test(css[i])) { i++; continue; }
+    if (css.startsWith('/*', i)) {
+      const end = css.indexOf('*/', i + 2) + 2;
+      if (css.startsWith('/*!', i)) nodes.push({ comment: css.slice(i, end) });
+      i = end;
+      continue;
+    }
+    // prelude (selektor lub @reguła) do "{" albo ";"
+    let j = i;
+    let quote = null;
+    while (j < css.length && (quote || (css[j] !== '{' && css[j] !== ';'))) {
+      if (quote) { if (css[j] === '\\') j++; else if (css[j] === quote) quote = null; } else if (css[j] === '"' || css[j] === "'") quote = css[j];
+      j++;
+    }
+    const prelude = css.slice(i, j).trim();
+    if (css[j] === ';') { i = j + 1; continue; } // @charset / @import - pomijamy
+    // ciało do pasującego "}"
+    let depth = 1;
+    let k = j + 1;
+    quote = null;
+    while (k < css.length && depth) {
+      const ch = css[k];
+      if (quote) { if (ch === '\\') k++; else if (ch === quote) quote = null; } else if (ch === '"' || ch === "'") quote = ch;
+      else if (ch === '{') depth++;
+      else if (ch === '}') depth--;
+      k++;
+    }
+    const body = css.slice(j + 1, k - 1);
+    nodes.push(/^@(media|supports|container|layer)\b/.test(prelude) ? { prelude, children: parseCss(body) } : { prelude, body });
+    i = k;
+  }
+  return nodes;
+}
+
+function purgeCss(nodes, used) {
+  const keepSelector = (sel) => {
+    if (sel.includes('data-bs-theme=dark')) return false; // ciemny motyw Bootstrapa - nieużywany
+    const withoutNot = sel.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '');
+    const classes = [...withoutNot.matchAll(/\.((?:\\.|[\w-])+)/g)].map((m) => m[1].replace(/\\/g, ''));
+    return classes.every((c) => used.has(c));
+  };
+  const keyframes = [];
+  const out = [];
+  for (const node of nodes) {
+    if (node.comment) out.push(node.comment);
+    else if (node.children) {
+      const inner = purgeCss(node.children, used);
+      if (inner) out.push(`${node.prelude}{${inner}}`);
+    } else if (/^@(-webkit-)?keyframes\b/.test(node.prelude)) keyframes.push(node);
+    else if (node.prelude.startsWith('@')) out.push(`${node.prelude}{${node.body}}`); // @font-face itp.
+    else {
+      const selectors = splitTopLevel(node.prelude, ',').map((s) => s.trim()).filter(keepSelector);
+      if (selectors.length) out.push(`${selectors.join(',')}{${node.body}}`);
+    }
+  }
+  const css = out.join('\n');
+  // animacje zostają tylko, jeśli któraś z zachowanych reguł ich używa
+  const usedKeyframes = keyframes.filter((k) => css.includes(k.prelude.split(/\s+/)[1]));
+  return [css, ...usedKeyframes.map((k) => `${k.prelude}{${k.body}}`)].filter(Boolean).join('\n');
+}
+
+function collectUsedClasses(output) {
+  const used = new Set();
+  const addTokens = (text) => text.split(/[^\w-]+/).forEach((t) => t && used.add(t));
+  const scripts = [read(path.join(ROOT, 'assets/js/main.js'))];
+  for (const [, html] of output) {
+    for (const m of html.matchAll(/\sclass="([^"]*)"/g)) addTokens(m[1]);
+    for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) scripts.push(m[1]);
+  }
+  // klasy dodawane przez JS: wszystkie słowa z napisów w skryptach (nadmiar nie szkodzi)
+  for (const js of scripts) for (const m of js.matchAll(/(['"`])((?:\\.|(?!\1)[\s\S])*?)\1/g)) addTokens(m[2]);
+  return used;
+}
+
+function buildVendorCss(output) {
+  const used = collectUsedClasses(output);
+  let before = 0;
+  const css = VENDOR_SOURCES.map(({ file, fix }) => {
+    const source = read(path.join(ROOT, file));
+    before += Buffer.byteLength(source);
+    return purgeCss(parseCss(fix ? fix(source) : source), used);
+  }).join('\n');
+  const header = `/* PLIK GENEROWANY przez build.js - reguły Bootstrap i Bootstrap Icons użyte na stronie.\n   Nie edytuj ręcznie; źródła: ${VENDOR_SOURCES.map((s) => s.file).join(', ')} */\n`;
+  return { css: header + css + '\n', before };
 }
 
 /* ==========================================================================
@@ -431,12 +556,16 @@ function build() {
     return [plik, html];
   });
 
-  checkLinks(output, data);
+  checkLinks(output, data, [VENDOR_OUT]);
+  const vendor = buildVendorCss(output);
 
   for (const [plik, html] of output) {
     fs.writeFileSync(path.join(ROOT, plik), html, 'utf8');
     console.log(`  zbudowano ${plik}`);
   }
+  fs.writeFileSync(path.join(ROOT, VENDOR_OUT), vendor.css, 'utf8');
+  const kb = (n) => `${Math.round(n / 1024)} KB`;
+  console.log(`  zbudowano ${VENDOR_OUT} (${kb(Buffer.byteLength(vendor.css))} zamiast ${kb(vendor.before)})`);
   console.log(`Gotowe: ${output.length} stron, ${data.galeria.zdjecia.length} pozycji w galerii, ${data.wydarzenia.wydarzenia.length} wydarzeń.`);
 }
 
